@@ -5,37 +5,51 @@ import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
 import App from "./app.vue";
-import History from "./History.vue";
 import Home from "./Home.vue";
+import History from "./History.vue";
+import Fight from "./Fight.vue";
 import Rankings from "./Rankings.vue";
-import Profile from "./Profile.vue";
-import Events from "./Events.vue";
-import Analytics from "./Analytics.vue";
-import Replay from "./Replay.vue";
+import Compare from "./Compare.vue";
+import Schedule from "./Schedule.vue";
 import Account from "./Account.vue";
-
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to, from, saved) =>
+    saved ||
+    (to.path !== from.path || to.query.page !== from.query.page
+      ? { top: 0 }
+      : false),
   routes: [
-    { path: "/", redirect: "/history/fighters" },
+    { path: "/", name: "Home", component: Home },
     {
       path: "/history/:kind(fighters|events)/:slug?",
       name: "History",
       component: History,
     },
-    { path: "/demo", name: "Overview", component: Home },
+    { path: "/fight/:id", name: "Fight center", component: Fight },
     { path: "/rankings", name: "Rankings", component: Rankings },
-    { path: "/fighters/:slug", name: "Fighter", component: Profile },
-    { path: "/events/:slug?", name: "Events", component: Events },
-    { path: "/analytics", name: "Analytics", component: Analytics },
-    { path: "/replay", name: "Replay", component: Replay },
-    { path: "/account", name: "Account", component: Account },
+    { path: "/compare", name: "Compare", component: Compare },
+    { path: "/schedule", name: "Schedule", component: Schedule },
+    { path: "/news", name: "News", component: Schedule },
+    { path: "/account", name: "My fighters", component: Account },
+    {
+      path: "/fighters/:slug?",
+      redirect: (to) => "/history/fighters/" + (to.params.slug || ""),
+    },
+    {
+      path: "/events/:slug?",
+      redirect: (to) => "/history/events/" + (to.params.slug || ""),
+    },
     {
       path: "/:pathMatch(.*)*",
       name: "Not found",
-      component: { render: () => "Page not found. Use the navigation above." },
+      component: { render: () => "Page not found. Choose a section above." },
     },
   ],
+});
+router.afterEach((to) => {
+  document.title = to.name + " · Roundbook UFC";
+  document.querySelector("meta[name=description]").content =
+    "UFC results, athlete records, schedule and round statistics.";
 });
 createApp(App).use(createPinia()).use(router).mount("#app");

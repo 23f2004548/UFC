@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import { useSeason } from "./store";
-import FighterRow from "./FighterRow.vue";
+import { score } from "./fighter";
 const s = useSeason(),
   register = ref(false),
   username = ref(""),
@@ -29,16 +29,21 @@ async function submit() {
     </div>
     <h2>Saved fighters</h2>
     <div class="panel">
-      <FighterRow
-        v-for="f in s.rows.filter((f) => s.saved(f.slug))"
-        :key="f.slug"
-        :fighter="f"
-        @save="s.toggle"
-      />
+      <div class="cardline" v-for="id in s.user.favorites" :key="id">
+        <RouterLink :to="'/history/fighters/' + id"
+          ><b>{{ s.people[id]?.name }}</b
+          ><small v-if="s.people[id]">{{
+            score(s.people[id])
+          }}</small></RouterLink
+        >
+        <button @click="s.toggle(id)">Remove</button>
+      </div>
       <p v-if="!s.user.favorites.length">
-        Save a fighter from the rankings to see them here.
+        Save a fighter from their profile to see them here.
       </p>
-      <RouterLink to="/rankings" class="more">Browse rankings →</RouterLink>
+      <RouterLink to="/history/fighters" class="more"
+        >Browse fighters →</RouterLink
+      >
     </div></template
   >
   <form v-else @submit.prevent="submit" class="panel login">

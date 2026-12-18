@@ -662,3 +662,325 @@ tr {
     flex-shrink: 0;
   }
 }
+body {
+  background: #eff0f2;
+}
+.mast {
+  border-top: 4px solid #ed492c;
+}
+.ticker {
+  background: white;
+  border-bottom: 1px solid var(--rule);
+}
+.ticker .wrap {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ticker a,
+.ticker-label {
+  border-right: 1px solid var(--rule);
+  padding: 12px 16px;
+  flex: none;
+}
+.ticker a {
+  width: 208px;
+  font-size: 0.81rem;
+}
+.ticker small {
+  font-size: 0.69rem;
+  margin: 0 0 5px;
+  letter-spacing: 0.045em;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.ticker a div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+.ticker a span {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #777;
+}
+.ticker a span.W {
+  color: #087253;
+}
+.ticker-label {
+  font: 700 22px/1 var(--display);
+  align-content: center;
+  padding-left: 0;
+}
+.sports {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(290px, 1fr);
+  gap: 22px;
+}
+.sports aside .panel {
+  margin-bottom: 18px;
+  border-top: 4px solid #1c1f23;
+}
+.sports aside h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+.sports .tiles .panel {
+  padding: 15px;
+}
+.bill,
+.scoreboard {
+  background: #15181c;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: clamp(22px, 3vw, 42px);
+}
+.bill {
+  background: linear-gradient(
+    111deg,
+    #17191e 44%,
+    #292c32 44% 57%,
+    #b12a17 57%,
+    #fd5636
+  );
+}
+.bill svg {
+  position: absolute;
+  top: -25%;
+  height: 155%;
+  right: -25%;
+  stroke: #ffd6ae;
+  opacity: 0.55;
+  fill: none;
+}
+.bill h1 {
+  font-size: clamp(55px, 6.1vw, 86px);
+  letter-spacing: -0.025em;
+  line-height: 0.93;
+  margin: 31px 0 20px;
+  text-shadow: 0 2px 15px #16191d55;
+}
+.bill em {
+  font-size: 0.53em;
+  color: #ff785f;
+}
+.bill p {
+  color: #f4f3ef;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.bill .btn {
+  background: white;
+  color: #17191e;
+}
+.bill .btn:hover {
+  background: #fdd6cf;
+}
+.bill a:hover {
+  color: #ffbba9;
+}
+.story,
+.cardline,
+.fixture {
+  display: block;
+  padding: 15px 0;
+  border-top: 1px solid var(--rule);
+}
+.story small {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+.story strong {
+  font-size: 1.04rem;
+  line-height: 1.3;
+  display: block;
+}
+.cardline,
+.fixture {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.cardline > div:last-child {
+  text-align: right;
+}
+.cardline:first-child,
+.fixture:first-child,
+.story:first-child {
+  border: 0;
+}
+.fixture div {
+  flex: 1;
+}
+.fixture h3,
+.tiles h3 {
+  margin: 4px 0;
+}
+.scoreboard {
+  text-align: center;
+  margin-top: 20px;
+  border-bottom: 5px solid #e94325;
+}
+.scoreboard .caption,
+.scoreboard small {
+  color: #e5e6e7;
+}
+.scoreboard h1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-size: clamp(30px, 5vw, 65px);
+  margin: 30px 0;
+}
+.scoreboard h1 small {
+  font: 750 0.85rem "Inter Variable";
+  letter-spacing: 0.12em;
+  color: #ff987b;
+}
+.scoreboard h1 a:last-child small {
+  color: #86ccff;
+}
+.scoreboard a:hover {
+  color: #ffdbb7;
+}
+.duel {
+  display: grid;
+  grid-template-columns: 1fr minmax(90px, 30%) 1fr;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border-bottom: 1px solid #ebebeb;
+  padding: 13px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.duel span {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.duel strong {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  text-transform: uppercase;
+}
+.meter {
+  margin-top: 7px;
+  background: #edeef0;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.meter i {
+  display: block;
+  background: #cd3b23;
+  height: 100%;
+}
+.duel > div:first-child .meter i {
+  margin-left: auto;
+}
+.duel > div:last-child .meter i {
+  background: #24689b;
+}
+.metric {
+  margin: 18px 0;
+  font-size: 0.9rem;
+}
+.controls input,
+.controls select {
+  max-width: 100%;
+  margin: 5px 0 12px;
+}
+.controls input[type="search"] {
+  margin: 0;
+}
+.controls .search input {
+  margin: 0;
+}
+.controls label {
+  min-width: 0;
+}
+.archive .controls select {
+  width: auto;
+}
+.archive .controls {
+  flex-wrap: wrap;
+}
+.archive .heading {
+  margin-bottom: 17px;
+}
+.archive .entry .more {
+  flex-shrink: 0;
+}
+@media (max-width: 1080px) {
+  nav {
+    gap: 14px;
+  }
+  .sports {
+    grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .sports {
+    grid-template-columns: 1fr;
+  }
+  .fixture {
+    flex-wrap: wrap;
+  }
+  .bill svg {
+    right: -33%;
+  }
+}
+@media (max-width: 640px) {
+  .ticker a {
+    padding: 8px 12px;
+    width: 177px;
+  }
+  .ticker-label {
+    font-size: 17px;
+  }
+  .bill svg {
+    right: -66%;
+    opacity: 0.33;
+  }
+  .bill {
+    background: linear-gradient(110deg, #16191d 47%, #7d251b);
+  }
+  .bill h1 {
+    font-size: clamp(39px, 10.6vw, 58px);
+  }
+  .cardline {
+    font-size: 0.88rem;
+  }
+  .fixture div {
+    flex-basis: 60%;
+  }
+  .duel {
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+  .duel strong {
+    font-size: 1.2rem;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls input {
+    width: 100%;
+  }
+  .archive .controls select {
+    flex: 1;
+    max-width: 100%;
+  }
+  nav {
+    gap: 16px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}

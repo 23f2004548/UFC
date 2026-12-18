@@ -1,6 +1,7 @@
 """Independent, read-only UFC results archive. No demo DB or account required."""
 
 import csv
+from stats import enrich, division
 import gzip
 import re
 import unicodedata
@@ -36,6 +37,10 @@ def key(name):
 
 
 def rows(table):
+    if table == "fight_stats":
+        for i in range(1, 5):
+            yield from rows(f"fight_stats_{i}")
+        return
     with gzip.open(
         ROOT / f"ufc_{table}.csv.gz", "rt", encoding="utf-8-sig", newline=""
     ) as file:
@@ -81,6 +86,9 @@ def archive():
             eventId=event["id"],
             division=division,
             method=row["METHOD"],
+            pair=row["BOUT"],
+            referee=row["REFEREE"],
+            details=row["DETAILS"],
             round=row["ROUND"],
             time=row["TIME"],
             names=names,
@@ -103,7 +111,10 @@ def archive():
         fighter["day"] = fighter["fights"][0]["day"]
     cards = sorted(events.values(), key=lambda e: e["day"], reverse=True)
     fighters = sorted(people.values(), key=lambda f: (-len(f["fights"]), f["name"]))
+    bouts, rounds = enrich(people, events, rows, key, identity)
     return {
+        "bouts": bouts,
+        "rounds": rounds,
         "fighters": {f["id"]: f for f in fighters},
         "events": {e["id"]: e for e in cards},
         "coverage": dict(
@@ -137,10 +148,23 @@ def lookup(kind, slug=None):
     year = request.args.get("year")
     matches = []
     for entry in entries.values():
-        searchable = entry["name"] + " " + entry.get("location", "")
+        searchable = (
+            entry["name"]
+            + " "
+            + entry.get("location", "")
+            + " "
+            + entry.get("bio", {}).get("nickname", "")
+        )
+        if kind == "events":
+            searchable += " " + " ".join(" ".join(b["names"]) for b in entry["fights"])
         if term and term not in key(searchable):
             continue
-        if year and not any(b["day"][:4] == year for b in entry["fights"]):
+        weight = request.args.get("division")
+        if (year or weight) and not any(
+            (not year or b["day"][:4] == year)
+            and (not weight or division(b["division"]) == weight)
+            for b in entry["fights"]
+        ):
             continue
         summary = {k: v for k, v in entry.items() if k != "fights"}
         matches.append(dict(summary, count=len(entry["fights"])))
@@ -150,3 +174,70 @@ def lookup(kind, slug=None):
         total=len(matches),
         page=page,
     )
+
+
+@history.get("/fight/<uid>")
+def fight(uid):
+    data = archive()
+    if uid not in data["bouts"]:
+        abort(404)
+    return jsonify(bout=data["bouts"][uid], rounds=data["rounds"].get(uid, []))
+
+
+@history.get("/overview")
+def overview():
+    data = archive()
+    cards = list(data["events"].values())
+    return jsonify(
+        coverage=data["coverage"],
+        measured=len(data["rounds"]),
+        events=cards[:6],
+        roster=[
+            dict(
+                id=f["id"],
+                name=f["name"],
+                count=len(f["fights"]),
+                W=f["W"],
+                L=f["L"],
+                D=f["D"],
+                NC=f["NC"],
+            )
+            for f in data["fighters"].values()
+        ],
+    )
+
+
+@history.get("/leaders")
+@lru_cache(maxsize=1)
+def leaders():
+    data = archive()
+    tables = {}
+    for b in data["bouts"].values():
+        for d in {"All divisions", division(b["division"])}:
+            table = tables.setdefault(d, {})
+            for i, f in enumerate(b["ids"]):
+                row = table.setdefault(
+                    f,
+                    dict(
+                        id=f,
+                        name=b["names"][i],
+                        bouts=0,
+                        wins=0,
+                        ko=0,
+                        sub=0,
+                        measured=0,
+                        sig=0,
+                        td=0,
+                        kd=0,
+                    ),
+                )
+                row["bouts"] += 1
+                if b["outcomes"][i] == "W":
+                    row["wins"] += 1
+                    row["ko"] += int("KO" in b["method"])
+                    row["sub"] += int(b["method"] == "Submission")
+                if "totals" in b:
+                    row["measured"] += 1
+                    for k in ("sig", "td", "kd"):
+                        row[k] += b["totals"][i][k]
+    return {d: list(t.values()) for d, t in tables.items() if len(t) >= 10}

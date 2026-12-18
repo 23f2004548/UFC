@@ -1,95 +1,77 @@
 <script setup>
-import { watchEffect } from "vue";
-import { useRoute } from "vue-router";
-import { UserRound, Radio } from "@lucide/vue";
 import { useSeason } from "./store";
-const store = useSeason(),
+import { useRoute } from "vue-router";
+import { UserRound } from "@lucide/vue";
+import { date } from "./fighter";
+const s = useSeason(),
   route = useRoute();
-let requested = false;
-watchEffect(() => {
-  if (route.name && route.name !== "History" && !requested) {
-    requested = true;
-    store.load();
-  }
-});
-watchEffect(() => {
-  if (route.name === "History") return;
-  const slug = route.params.slug;
-  const title =
-    store.people[slug]?.name ||
-    store.events.find((e) => e.slug === slug)?.title ||
-    route.name;
-  document.title = title + " · Roundbook";
-  document.querySelector("meta[name=description]").content =
-    title +
-    " | Fictional MMA records, fight cards and round statistics from Roundbook.";
-});
+s.session();
+s.load();
+const links = {
+  Home: "/",
+  Results: "/history/events",
+  Schedule: "/schedule",
+  Fighters: "/history/fighters",
+  Rankings: "/rankings",
+  Compare: "/compare",
+  News: "/news",
+};
 </script>
-
 <template>
   <header class="mast">
     <div class="wrap flex items-center justify-between flex-wrap">
       <RouterLink to="/" class="brand"><i></i>Roundbook</RouterLink>
-      <nav>
+      <nav aria-label="Main">
         <RouterLink
-          v-for="(path, name) in route.name === 'History'
-            ? {
-                Fighters: '/history/fighters',
-                Events: '/history/events',
-                'Demo season': '/demo',
-              }
-            : {
-                History: '/history/fighters',
-                Demo: '/demo',
-                Rankings: '/rankings',
-                Events: '/events',
-                Analytics: '/analytics',
-                Replay: '/replay',
-              }"
-          :key="path"
-          :to="path"
+          v-for="(url, label) in links"
+          :key="url"
           :class="{
-            active:
-              route.params.kind === name.toLowerCase() ||
-              route.name === name ||
-              (name === 'Demo' && route.name === 'Overview'),
+            active: route.path === url || route.path.startsWith(url + '/'),
           }"
-          ><Radio v-if="name === 'Replay'" :size="15" />{{ name }}</RouterLink
+          :to="url"
+          >{{ label }}</RouterLink
         >
       </nav>
-      <RouterLink class="account" to="/account"
-        ><UserRound :size="16" />{{
-          store.user?.username || "Sign in"
-        }}</RouterLink
+      <RouterLink to="/account" class="account"
+        ><UserRound :size="17" />{{ s.user?.username || "Sign in" }}</RouterLink
       >
     </div>
   </header>
-  <div class="strip">
-    <div v-if="route.name === 'History'" class="wrap flex justify-between">
-      <span>UFC results archive</span><span>Historical data</span>
-    </div>
-    <div v-else class="wrap flex justify-between">
-      <span>Fictional data · Demo season</span><span>December 2026</span>
+  <div v-if="s.events.length" class="ticker">
+    <div class="wrap">
+      <div class="ticker-label">UFC<br />RESULTS</div>
+      <RouterLink
+        v-for="e in s.events"
+        :key="e.id"
+        :to="'/fight/' + e.fights[0].id"
+      >
+        <small>{{ date(e.day) }} · FINAL</small>
+        <div v-for="(n, i) in e.fights[0].names" :key="n">
+          <b>{{ n }}</b
+          ><span :class="e.fights[0].outcomes[i]">{{
+            e.fights[0].outcomes[i]
+          }}</span>
+        </div>
+      </RouterLink>
     </div>
   </div>
   <main class="wrap">
-    <RouterView v-if="route.name === 'History'" :key="route.path" />
-    <div v-else-if="store.loading" role="status" class="skeleton animate-pulse">
-      Loading season…
+    <p v-if="s.notice" class="warning" role="alert">
+      {{ s.notice }} <button @click="s.notice = ''">Dismiss</button>
+    </p>
+    <div v-if="s.loading" class="skeleton animate-pulse" role="status">
+      Loading UFC records…
     </div>
-    <div class="panel" v-else-if="store.error" role="alert">
-      {{ store.error }}
-      <button class="btn" @click="store.load">Try again</button>
+    <div v-else-if="s.error" class="panel" role="alert">
+      {{ s.error }} <button class="btn" @click="s.load">Retry</button>
     </div>
-    <template v-else>
-      <p v-if="store.notice" role="alert" class="warning">
-        {{ store.notice }} <button @click="store.notice = ''">Dismiss</button>
-      </p>
-      <RouterView :key="route.fullPath" />
-    </template>
+    <RouterView v-else :key="route.path" />
   </main>
   <footer class="wrap flex justify-between gap-4 flex-wrap">
-    <span>Roundbook · Independent MMA learning project</span
-    ><span>Demo pages use fictional data. No affiliation with UFC.</span>
+    <span>Roundbook · Independent of UFC and ESPN</span>
+    <span v-if="s.coverage"
+      >UFCStats records through {{ date(s.coverage.last) }} ·
+      <a href="https://www.ufc.com/events">Official event updates ↗</a></span
+    >
   </footer>
 </template>

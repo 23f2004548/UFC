@@ -1,12 +1,16 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { Search, ArrowRight, ExternalLink } from "@lucide/vue";
-import { api, date } from "./fighter";
+import { Search, ArrowRight } from "@lucide/vue";
+import { api, date, rates, divisions } from "./fighter";
 
+import { useSeason } from "./store";
+const s = useSeason(),
+  division = ref("");
 const route = useRoute(),
   router = useRouter();
 const { kind, slug } = route.params;
+division.value = route.query.division || "";
 const fighters = kind === "fighters";
 const result = ref(),
   error = ref(""),
@@ -39,11 +43,12 @@ function list(n) {
     query: {
       q: search.value || undefined,
       year: year.value || undefined,
+      division: division.value || undefined,
       page: n === 1 ? undefined : n,
     },
   });
 }
-watch([search, year], (_, old, cleanup) => {
+watch([search, year, division], (_, old, cleanup) => {
   const t = setTimeout(() => list(1), 220);
   cleanup(() => clearTimeout(t));
 });
@@ -95,7 +100,7 @@ watch(() => route.fullPath, load, { immediate: true });
           Historical results · {{ date(coverage.first) }} –
           {{ date(coverage.last) }}
         </div>
-        <h1>UFC <em>history</em></h1>
+        <h1>{{ fighters ? "Fighters" : "Event results" }}</h1>
         <div class="meta">
           {{ coverage.bouts.toLocaleString("en-US") }} bouts ·
           {{ coverage.events }} events ·
@@ -118,13 +123,16 @@ watch(() => route.fullPath, load, { immediate: true });
               type="search"
               aria-label="Search archive"
               :placeholder="
-                fighters ? 'Search fighter names' : 'Search event or city'
+                fighters ? 'Name or nickname' : 'Event, city or fighter'
               "
               v-model="search"
           /></label>
           <select aria-label="Filter by year" v-model="year">
             <option value="">All years</option>
-            <option v-for="y in years" :key="y">{{ y }}</option>
+            <option v-for="y in years" :key="y">{{ y }}</option></select
+          ><select aria-label="Division" v-model="division">
+            <option value="">All divisions</option>
+            <option v-for="d in divisions" :key="d">{{ d }}</option>
           </select>
         </div>
       </div>
@@ -144,16 +152,17 @@ watch(() => route.fullPath, load, { immediate: true });
           class="entry"
         >
           <div>
-            <strong>{{ r.name }}</strong
-            ><small>{{
+            <strong>{{ r.name }}</strong><small>{{
               fighters
                 ? "Last bout · " + date(r.day)
                 : date(r.day) + " · " + r.location
             }}</small>
           </div>
           <div class="numbers">
-            <b>{{ fighters ? score(r) : r.count + " bouts" }}</b
-            ><small v-if="fighters">{{ r.count }} bouts</small>
+            <b>{{ fighters ? score(r) : r.count + " bouts" }}</b><small
+              v-if="fighters"
+              >{{ r.count }} bouts</small
+            >
           </div>
           <ArrowRight :size="17" />
         </RouterLink>
@@ -173,7 +182,32 @@ watch(() => route.fullPath, load, { immediate: true });
       <RouterLink :to="'/history/' + kind" class="more"
         >← All {{ kind }}</RouterLink
       >
-      <h1>{{ item.name }}</h1>
+      <div class="heading">
+        <h1>{{ item.name }}</h1>
+        <div class="flex gap-2 flex-wrap" v-if="fighters">
+          <button
+            class="btn dark"
+            :aria-pressed="s.saved(item.id)"
+            @click="s.user ? s.toggle(item.id) : router.push('/account')"
+          >
+            {{ s.saved(item.id) ? "Saved" : "Save fighter" }}
+          </button>
+          <RouterLink
+            class="btn"
+            :to="{
+              path: '/compare',
+              query: {
+                a: item.id,
+                b:
+                  item.id === 'conor-mcgregor'
+                    ? 'khabib-nurmagomedov'
+                    : 'conor-mcgregor',
+              },
+            }"
+            >Compare</RouterLink
+          >
+        </div>
+      </div>
       <template v-if="fighters">
         <p>
           UFC only · {{ item.fights.length }} bouts in this archive · excludes
@@ -193,6 +227,74 @@ watch(() => route.fullPath, load, { immediate: true });
             <h2>{{ item[k] }}</h2>
           </div>
         </div>
+        <section class="columns">
+          <div>
+            <h2>Fighter profile</h2>
+            <div class="panel">
+              <h3 v-if="item.bio.nickname">“{{ item.bio.nickname }}”</h3>
+              <div
+                v-for="(label, k) in {
+                  height: 'Height',
+                  weight: 'Listed weight',
+                  reach: 'Reach',
+                  stance: 'Stance',
+                  dob: 'Born',
+                }"
+                :key="k"
+                class="stat"
+              >
+                {{ label }} <b>{{ item.bio[k] || "—" }}</b>
+              </div>
+              <div class="stat">
+                <span>Latest results · newest first</span>
+                <div class="flex gap-1">
+                  <span
+                    v-for="(v, i) in item.form"
+                    :key="i"
+                    class="badge"
+                    :class="v"
+                    >{{ v }}</span
+                  >
+                </div>
+              </div>
+              <div class="stat">
+                Wins by method
+                <b
+                  >{{ item.ko }} KO/TKO · {{ item.submission }} SUB ·
+                  {{ item.decision }} DEC
+                  <template v-if="item.other"
+                    >· {{ item.other }} other</template
+                  ></b
+                >
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2>Performance</h2>
+            <div class="panel">
+              <div class="caption">
+                {{ item.measured }} of {{ item.fights.length }} bouts with round
+                data
+              </div>
+              <div class="metric" v-for="(label, k) in rates" :key="k">
+                <div class="flex justify-between">
+                  {{ label
+                  }}<b>{{
+                    item.stats[k] == null ? "—" : item.stats[k] + "%"
+                  }}</b>
+                </div>
+                <div class="meter">
+                  <i :style="{ width: (item.stats[k] || 0) + '%' }" />
+                </div>
+              </div>
+              <small
+                >Accuracy uses landed / attempted. Defense uses the share of
+                opposing attempts stopped. Strikes are significant
+                strikes.</small
+              >
+            </div>
+          </div>
+        </section>
       </template>
       <p v-else>{{ date(item.day) }} · {{ item.location }}</p>
       <h2>{{ fighters ? "Fight history" : "Event results" }}</h2>
@@ -231,15 +333,14 @@ watch(() => route.fullPath, load, { immediate: true });
               {{ b.time }}</small
             >
           </div>
-          <a
-            :href="'http://ufcstats.com/fight-details/' + b.id"
-            target="_blank"
-            rel="noopener noreferrer"
+          <RouterLink
+            class="more"
+            :to="'/fight/' + b.id"
             :aria-label="
-              'UFCStats source for ' + b.names.join(' vs ') + ' ' + b.day
+              'Fight stats for ' + b.names.join(' vs ') + ' ' + b.day
             "
-            ><ExternalLink :size="17"
-          /></a>
+            >Stats <ArrowRight :size="16"
+          /></RouterLink>
         </article>
       </div>
     </template>

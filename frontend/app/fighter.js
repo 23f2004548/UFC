@@ -11,20 +11,6 @@ export async function api(path, method = "GET", data, csrf) {
     throw new Error(value?.error || "Service unavailable. Please try again.");
   return value;
 }
-export function record(r) {
-  return (
-    [r.wins, r.losses, r.draws].join("–") +
-    (r.noContests ? " (" + r.noContests + " NC)" : "")
-  );
-}
-export function filter(rows, term, division) {
-  const q = term.trim().toLowerCase();
-  return rows.filter(
-    (f) =>
-      (!division || division === f.division) &&
-      [f.name, f.nickname, f.country].some((s) => s.toLowerCase().includes(q)),
-  );
-}
 export function date(day) {
   return new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", {
     day: "numeric",
@@ -33,11 +19,37 @@ export function date(day) {
     timeZone: "UTC",
   });
 }
-export const metrics = [
-  ["slpm", "Strikes landed / min", "", 8],
-  ["accuracy", "Strike accuracy", "%", 100],
-  ["defense", "Strike defense", "%", 100],
-  ["takedownDefense", "Takedown defense", "%", 100],
-  ["takedownAccuracy", "Takedown accuracy", "%", 100],
-  ["pace", "Attempts / min", "", 15],
+export function score(f) {
+  return [f.W, f.L, f.D].join("–") + (f.NC ? " · " + f.NC + " NC" : "");
+}
+export function duration(t) {
+  return t == null
+    ? "—"
+    : Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+}
+export function winner(b) {
+  const i = b.outcomes.indexOf("W");
+  return i < 0 ? (b.outcomes[0] === "D" ? "Draw" : "No contest") : b.names[i];
+}
+export const divisions = [
+  "Heavyweight",
+  "Light Heavyweight",
+  "Middleweight",
+  "Welterweight",
+  "Lightweight",
+  "Featherweight",
+  "Bantamweight",
+  "Flyweight",
+  "Women's Featherweight",
+  "Women's Bantamweight",
+  "Women's Flyweight",
+  "Women's Strawweight",
+  "Open Weight",
+  "Catch Weight",
 ];
+export const rates = {
+  accuracy: "Strike accuracy",
+  defense: "Strike defense",
+  tdAccuracy: "Takedown accuracy",
+  tdDefense: "Takedown defense",
+};

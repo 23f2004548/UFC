@@ -47,3 +47,12 @@ The user requested the full range and authorized publishing to 23f2004548/UFC ma
 User requested real UFC history and authorized publishing to public main. The default page now opens the independent read-only archive (backend/history.py and frontend/app/History.vue). Snapshot through 2026-12-12 includes 9,048 distinct bouts at 801 events and 2,794 name-based fighter entries. See backend/archive/README.md for attribution, source revision, excluded rows and identity caveats. Fighter records are UFC-only. The previous fictional data is confined to demo routes starting at /demo. No real rankings, live feed or real-fighter favorites added.
 
 Verified compressed files against the upstream Git blob IDs, 13 Python tests, three JavaScript tests, Vite build and desktop/mobile Chromium flows. Next data task is to reconcile name variants against persistent fighter IDs before automating snapshot refreshes.
+
+## 2026-12-19 · Real-data sports desk
+
+The latest request supersedes the fictional season. The user approved public GitHub publication. Retired the generator, scheduled mock imports, replay, synthetic profiles, old write API and related UI. Retain only accounts and real archive favorites in the active database. See OPERATIONS.md for the backup-first migration.
+
+- The front page now leads with the latest archived result, event ticker, reporting links and upcoming matchups. Added round-by-round fight centers, athlete measurements, performance rates, prior meetings, comparisons, dated men's and women's pound-for-pound lists, and a filterable record book. Frontend data sources and dates are recorded in OPERATIONS.md.
+- Added source-verified UFCStats tables from the pinned revision. 9,025 bouts have complete paired stats out of 9,048 results. 2,767 athlete entries have matched measurements. Missing values remain unreported. Source naming and eligibility limitations still apply.
+- Verified eight Python tests and four JavaScript tests, Vite build and Chromium desktop/mobile flows. SQLite upgrade on a copy removed the previous 102 fictional bouts and retained a test account. PostgreSQL upgraded from the previous schema and passed the migration check. Production hosting has not been tested.
+- Next: licensed live data, scheduled editorial refreshes and additional identity reconciliation remain open. No live coverage, video hosting or automatic rankings refresh is enabled.
