@@ -18,7 +18,20 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
         print("OK", path, page.title(), flush=True)
 
-    visit("/", ".hero")
+    visit("/", ".entry")
+    page.get_by_label("Search archive").fill("Khabib")
+    page.locator(".entry").filter(has_text="Khabib Nurmagomedov").click()
+    page.locator("article.entry").first.wait_for()
+    assert page.locator("article.entry").count() == 13
+    page.locator("article.entry").first.get_by_text("UFC 254", exact=False).click()
+    page.locator("h1").filter(has_text="UFC 254").wait_for()
+    page.locator("article.entry").first.get_by_text(
+        "Justin Gaethje", exact=False
+    ).click()
+    page.locator("h1").filter(has_text="Justin Gaethje").wait_for()
+    page.get_by_text("Demo season", exact=True).click()
+    page.locator(".hero").wait_for()
+    visit("/demo", ".hero")
     assert page.locator(".rowlink").count() == 5
     page.get_by_role("button", name="Flyweight").click()
     page.locator(".rowlink").first.get_by_text("Jo Hart").wait_for()
@@ -62,7 +75,10 @@ with sync_playwright() as pw:
     page.get_by_text("Resume at current moment").click()
     page.set_viewport_size({"width": 360, "height": 800})
     for path, selector in [
-        ("/", ".hero"),
+        ("/history/fighters", ".entry"),
+        ("/history/events", ".entry"),
+        ("/history/fighters/jon-jones", "article.entry"),
+        ("/demo", ".hero"),
         ("/events", ".event"),
         ("/events/card-16", ".bout"),
         ("/rankings", ".rowlink"),

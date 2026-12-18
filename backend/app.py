@@ -31,6 +31,8 @@ from services import snapshot, summary, replay
 from ingest import fetch, sync
 
 app = Flask(__name__)
+from history import history
+app.register_blueprint(history)
 redis_url = os.getenv("REDIS_URL")
 cache = Redis.from_url(redis_url) if redis_url else None
 app.config.update(

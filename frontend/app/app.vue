@@ -5,8 +5,15 @@ import { UserRound, Radio } from "@lucide/vue";
 import { useSeason } from "./store";
 const store = useSeason(),
   route = useRoute();
-store.load();
+let requested = false;
 watchEffect(() => {
+  if (route.name && route.name !== "History" && !requested) {
+    requested = true;
+    store.load();
+  }
+});
+watchEffect(() => {
+  if (route.name === "History") return;
   const slug = route.params.slug;
   const title =
     store.people[slug]?.name ||
@@ -25,16 +32,28 @@ watchEffect(() => {
       <RouterLink to="/" class="brand"><i></i>Roundbook</RouterLink>
       <nav>
         <RouterLink
-          v-for="(path, name) in {
-            Overview: '/',
-            Rankings: '/rankings',
-            Events: '/events',
-            Analytics: '/analytics',
-            Replay: '/replay',
-          }"
+          v-for="(path, name) in route.name === 'History'
+            ? {
+                Fighters: '/history/fighters',
+                Events: '/history/events',
+                'Demo season': '/demo',
+              }
+            : {
+                History: '/history/fighters',
+                Demo: '/demo',
+                Rankings: '/rankings',
+                Events: '/events',
+                Analytics: '/analytics',
+                Replay: '/replay',
+              }"
           :key="path"
           :to="path"
-          :class="{ active: route.name === name }"
+          :class="{
+            active:
+              route.params.kind === name.toLowerCase() ||
+              route.name === name ||
+              (name === 'Demo' && route.name === 'Overview'),
+          }"
           ><Radio v-if="name === 'Replay'" :size="15" />{{ name }}</RouterLink
         >
       </nav>
@@ -46,12 +65,16 @@ watchEffect(() => {
     </div>
   </header>
   <div class="strip">
-    <div class="wrap flex justify-between">
+    <div v-if="route.name === 'History'" class="wrap flex justify-between">
+      <span>UFC results archive</span><span>Historical data</span>
+    </div>
+    <div v-else class="wrap flex justify-between">
       <span>Fictional data · Demo season</span><span>December 2026</span>
     </div>
   </div>
   <main class="wrap">
-    <div v-if="store.loading" role="status" class="skeleton animate-pulse">
+    <RouterView v-if="route.name === 'History'" :key="route.path" />
+    <div v-else-if="store.loading" role="status" class="skeleton animate-pulse">
       Loading season…
     </div>
     <div class="panel" v-else-if="store.error" role="alert">
@@ -67,6 +90,6 @@ watchEffect(() => {
   </main>
   <footer class="wrap flex justify-between gap-4 flex-wrap">
     <span>Roundbook · Independent MMA learning project</span
-    ><span>Simulated records and replays. No affiliation with UFC.</span>
+    ><span>Demo pages use fictional data. No affiliation with UFC.</span>
   </footer>
 </template>

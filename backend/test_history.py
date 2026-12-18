@@ -1,0 +1,76 @@
+import unittest
+from flask import Flask
+from history import archive, history
+
+
+class ArchiveTests(unittest.TestCase):
+    def setUp(self):
+        app = Flask(__name__)
+        app.register_blueprint(history)
+        self.c = app.test_client()
+
+    def test_integrity(self):
+        data = archive()
+        self.assertEqual(
+            data["coverage"],
+            dict(
+                first="1993-11-12",
+                last="2026-12-12",
+                bouts=9048,
+                events=801,
+                fighters=2794,
+            ),
+        )
+        ids = set()
+        for event in data["events"].values():
+            self.assertTrue(event["fights"])
+            for bout in event["fights"]:
+                self.assertNotIn(bout["id"], ids)
+                ids.add(bout["id"])
+                self.assertNotEqual(*bout["ids"])
+                self.assertIn(
+                    bout["outcomes"], [("W", "L"), ("L", "W"), ("D", "D"), ("NC", "NC")]
+                )
+        self.assertEqual(len(ids), 9048)
+        self.assertEqual(
+            sum(len(f["fights"]) for f in data["fighters"].values()), 2 * len(ids)
+        )
+        for f in data["fighters"].values():
+            for outcome in ("W", "L", "D", "NC"):
+                self.assertEqual(
+                    f[outcome],
+                    sum(b["outcomes"][b["side"]] == outcome for b in f["fights"]),
+                )
+            self.assertEqual(
+                f["fights"], sorted(f["fights"], key=lambda b: b["day"], reverse=True)
+            )
+
+    def test_champions(self):
+        for slug, record in [
+            ("khabib-nurmagomedov", [13, 0, 0, 0]),
+            ("jon-jones", [22, 1, 0, 1]),
+            ("georges-st-pierre", [20, 2, 0, 0]),
+        ]:
+            f = self.c.get("/api/history/fighters/" + slug).json["item"]
+            self.assertEqual([f[k] for k in ("W", "L", "D", "NC")], record)
+        last = archive()["fighters"]["khabib-nurmagomedov"]["fights"][0]
+        self.assertIn("Justin Gaethje", last["names"])
+        self.assertEqual((last["round"], last["method"]), ("2", "Submission"))
+
+    def test_event(self):
+        event = self.c.get(
+            "/api/history/events?q=UFC+1%3A+The+Beginning&year=1993"
+        ).json["items"][0]
+        bouts = self.c.get("/api/history/events/" + event["id"]).json["item"]["fights"]
+        self.assertEqual(len(bouts), 8)
+        self.assertEqual(sum("Royce Gracie" in b["names"] for b in bouts), 3)
+
+    def test_search(self):
+        self.assertEqual(
+            self.c.get("/api/history/fighters?q=bruno+silva").json["total"], 2
+        )
+        self.assertEqual(self.c.get("/api/history/fighters/ari-vale").status_code, 404)
+        self.assertEqual(self.c.get("/api/history/fighters?page=0").status_code, 400)
+        self.assertEqual(
+            len(self.c.get("/api/history/events?page=2").json["items"]), 20
+        )

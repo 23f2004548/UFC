@@ -653,3 +653,12 @@ tr {
     min-width: 135px;
   }
 }
+@media (max-width: 640px) {
+  nav {
+    overflow-x: auto;
+    gap: 13px;
+  }
+  nav a {
+    flex-shrink: 0;
+  }
+}

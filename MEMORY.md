@@ -41,3 +41,9 @@ The user requested the full range and authorized publishing to 23f2004548/UFC ma
 - Verified nine backend tests, three JavaScript tests, npm ci and Vite build. Ran migrations, imports and Chromium checks using SQLite and PostgreSQL with Redis. Tested the full demo at 1280 and 360 pixels including reconnect and persistent favorites. Fixed an empty home leaderboard and added a division-switch regression check.
 - Limits: fictional season only. HTTP adapter tested with a mock transport. No commercial feed, deployment, production load test or Docker Desktop verification. Five reads load a full demo season. Pagination happens after the snapshot. No claim of completed study time.
 - Next: Day 71 dataset design is outside this delivery. Keep fictional data separate from any future licensed material.
+
+## 2026-12-19 · Historical records update
+
+User requested real UFC history and authorized publishing to public main. The default page now opens the independent read-only archive (backend/history.py and frontend/app/History.vue). Snapshot through 2026-12-12 includes 9,048 distinct bouts at 801 events and 2,794 name-based fighter entries. See backend/archive/README.md for attribution, source revision, excluded rows and identity caveats. Fighter records are UFC-only. The previous fictional data is confined to demo routes starting at /demo. No real rankings, live feed or real-fighter favorites added.
+
+Verified compressed files against the upstream Git blob IDs, 13 Python tests, three JavaScript tests, Vite build and desktop/mobile Chromium flows. Next data task is to reconcile name variants against persistent fighter IDs before automating snapshot refreshes.

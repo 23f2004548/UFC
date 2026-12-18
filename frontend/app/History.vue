@@ -1,0 +1,359 @@
+<script setup>
+import { computed, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { Search, ArrowRight, ExternalLink } from "@lucide/vue";
+import { api, date } from "./fighter";
+
+const route = useRoute(),
+  router = useRouter();
+const { kind, slug } = route.params;
+const fighters = kind === "fighters";
+const result = ref(),
+  error = ref(""),
+  busy = ref(false);
+const search = ref(route.query.q || ""),
+  year = ref(route.query.year || "");
+const page = computed(() => Number(route.query.page) || 1);
+const item = computed(() => result.value?.item);
+const coverage = computed(() => result.value?.coverage);
+const years = computed(() =>
+  Array.from(
+    {
+      length:
+        1 +
+        Number(coverage.value.last.slice(0, 4)) -
+        Number(coverage.value.first.slice(0, 4)),
+    },
+    (_, i) => Number(coverage.value.last.slice(0, 4)) - i,
+  ),
+);
+function score(f) {
+  return f.W + "–" + f.L + "–" + f.D + (f.NC ? " · " + f.NC + " NC" : "");
+}
+function path(type, id) {
+  return "/history/" + type + "/" + id;
+}
+function list(n) {
+  router.replace({
+    path: route.path,
+    query: {
+      q: search.value || undefined,
+      year: year.value || undefined,
+      page: n === 1 ? undefined : n,
+    },
+  });
+}
+watch([search, year], (_, old, cleanup) => {
+  const t = setTimeout(() => list(1), 220);
+  cleanup(() => clearTimeout(t));
+});
+let sequence = 0;
+async function load() {
+  const token = ++sequence;
+  busy.value = true;
+  error.value = "";
+  try {
+    const data = await api(
+      "history/" +
+        kind +
+        (slug
+          ? "/" + encodeURIComponent(slug)
+          : "?" + new URLSearchParams(route.query)),
+    );
+    if (
+      token !== sequence ||
+      route.name !== "History" ||
+      route.params.kind !== kind ||
+      route.params.slug !== slug
+    )
+      return;
+    result.value = data;
+    const title = data.item?.name || "UFC " + kind;
+    document.title = title + " · Roundbook";
+    document.querySelector("meta[name=description]").content =
+      title + " · Historical UFC results through " + data.coverage.last;
+  } catch (e) {
+    if (token === sequence) error.value = e.message;
+  } finally {
+    if (token === sequence) busy.value = false;
+  }
+}
+watch(() => route.fullPath, load, { immediate: true });
+</script>
+<template>
+  <div v-if="error" role="alert" class="panel">
+    {{ error }} <button class="btn" @click="load">Retry</button>
+    <RouterLink to="/">Return to archive</RouterLink>
+  </div>
+  <div v-else-if="!result" role="status" class="skeleton animate-pulse">
+    Loading UFC history…
+  </div>
+  <section v-else class="archive">
+    <template v-if="!item">
+      <div class="hero">
+        <div class="kicker">
+          Historical results · {{ date(coverage.first) }} –
+          {{ date(coverage.last) }}
+        </div>
+        <h1>UFC <em>history</em></h1>
+        <div class="meta">
+          {{ coverage.bouts.toLocaleString("en-US") }} bouts ·
+          {{ coverage.events }} events ·
+          {{ coverage.fighters.toLocaleString("en-US") }} fighter entries
+        </div>
+      </div>
+      <div class="heading">
+        <div class="tabs">
+          <RouterLink
+            v-for="t in ['fighters', 'events']"
+            :key="t"
+            :to="'/history/' + t"
+            :class="['btn', kind === t ? '' : 'dark']"
+            >{{ t === "fighters" ? "Fighters" : "Events" }}</RouterLink
+          >
+        </div>
+        <div class="controls">
+          <label class="search"
+            ><Search :size="18" /><input
+              type="search"
+              aria-label="Search archive"
+              :placeholder="
+                fighters ? 'Search fighter names' : 'Search event or city'
+              "
+              v-model="search"
+          /></label>
+          <select aria-label="Filter by year" v-model="year">
+            <option value="">All years</option>
+            <option v-for="y in years" :key="y">{{ y }}</option>
+          </select>
+        </div>
+      </div>
+      <p class="caption" role="status">
+        {{ busy ? "Searching…" : result.total + " matches" }} ·
+        {{
+          fighters
+            ? "UFC totals across all years · W–L–D · NC"
+            : "Most recent first"
+        }}
+      </p>
+      <div class="panel">
+        <RouterLink
+          v-for="r in result.items"
+          :key="r.id"
+          :to="path(kind, r.id)"
+          class="entry"
+        >
+          <div>
+            <strong>{{ r.name }}</strong
+            ><small>{{
+              fighters
+                ? "Last bout · " + date(r.day)
+                : date(r.day) + " · " + r.location
+            }}</small>
+          </div>
+          <div class="numbers">
+            <b>{{ fighters ? score(r) : r.count + " bouts" }}</b
+            ><small v-if="fighters">{{ r.count }} bouts</small>
+          </div>
+          <ArrowRight :size="17" />
+        </RouterLink>
+        <p v-if="!result.total">No matches. Try a different name or year.</p>
+        <div class="pager" v-if="result.total > 20">
+          <button :disabled="page <= 1" @click="list(page - 1)">
+            ← Previous
+          </button>
+          <span>{{ page }} / {{ Math.ceil(result.total / 20) }}</span>
+          <button :disabled="page * 20 >= result.total" @click="list(page + 1)">
+            Next →
+          </button>
+        </div>
+      </div>
+    </template>
+    <template v-else>
+      <RouterLink :to="'/history/' + kind" class="more"
+        >← All {{ kind }}</RouterLink
+      >
+      <h1>{{ item.name }}</h1>
+      <template v-if="fighters">
+        <p>
+          UFC only · {{ item.fights.length }} bouts in this archive · excludes
+          other promotions
+        </p>
+        <div class="tiles">
+          <div
+            v-for="(label, k) in {
+              W: 'Wins',
+              L: 'Losses',
+              D: 'Draws',
+              NC: 'No contests',
+            }"
+            :key="k"
+          >
+            <small>{{ label }}</small>
+            <h2>{{ item[k] }}</h2>
+          </div>
+        </div>
+      </template>
+      <p v-else>{{ date(item.day) }} · {{ item.location }}</p>
+      <h2>{{ fighters ? "Fight history" : "Event results" }}</h2>
+      <div class="panel">
+        <article v-for="b in item.fights" :key="b.id" class="entry">
+          <div>
+            <template v-if="fighters">
+              <small
+                >{{ date(b.day) }} ·
+                <RouterLink :to="path('events', b.eventId)">{{
+                  b.event
+                }}</RouterLink></small
+              >
+              <div class="pair">
+                <span class="badge" :class="b.outcomes[b.side]">{{
+                  b.outcomes[b.side]
+                }}</span>
+                <RouterLink :to="path('fighters', b.ids[1 - b.side])">{{
+                  b.names[1 - b.side]
+                }}</RouterLink>
+              </div>
+            </template>
+            <div class="pair" v-else>
+              <template v-for="(name, i) in b.names" :key="b.ids[i]">
+                <em v-if="i">vs</em>
+                <RouterLink :to="path('fighters', b.ids[i])"
+                  >{{ name }}
+                  <span class="badge" :class="b.outcomes[i]">{{
+                    b.outcomes[i]
+                  }}</span></RouterLink
+                >
+              </template>
+            </div>
+            <small
+              >{{ b.division }} · {{ b.method }} · Round {{ b.round }} ·
+              {{ b.time }}</small
+            >
+          </div>
+          <a
+            :href="'http://ufcstats.com/fight-details/' + b.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="
+              'UFCStats source for ' + b.names.join(' vs ') + ' ' + b.day
+            "
+            ><ExternalLink :size="17"
+          /></a>
+        </article>
+      </div>
+    </template>
+    <small class="credit"
+      >Through {{ date(coverage.last) }} ·
+      <a
+        href="https://github.com/Greco1899/scrape_ufc_stats/tree/32a944381ee622963a979cc40fa6a9c12d401f4e"
+        >UFCStats via Greco1899</a
+      >. Records are calculated from archived bouts. Name changes and source
+      omissions can affect totals. NC means no contest.</small
+    >
+  </section>
+</template>
+<style scoped>
+.archive .hero {
+  margin-bottom: 24px;
+  background: linear-gradient(
+    113deg,
+    #171a1f 60%,
+    #49211e 60% 65%,
+    #cc351b 65% 72%,
+    #171a1f 72%
+  );
+}
+.archive .hero h1 {
+  max-width: none;
+}
+.archive .hero em {
+  font-size: inherit;
+  vertical-align: baseline;
+}
+.controls select {
+  width: auto;
+  margin-top: 0;
+}
+.entry,
+.pager,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.entry {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+}
+.entry:first-child {
+  padding-top: 0;
+}
+.entry:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.entry svg {
+  flex: none;
+}
+.numbers {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+.pair {
+  font-weight: 700;
+  font-size: 1.12rem;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.badge {
+  display: inline-block;
+  text-align: center;
+  background: #eee;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 0.8rem;
+}
+.W {
+  color: #086133;
+  background: #dbf7e6;
+}
+.L {
+  color: #9e160f;
+  background: #ffe7df;
+}
+.pager {
+  justify-content: space-between;
+  padding-top: 18px;
+  font-weight: 600;
+}
+button:disabled {
+  color: #757575;
+  cursor: default;
+}
+.credit {
+  margin-top: 25px;
+}
+.credit a,
+small a {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .archive .hero {
+    background: #171a1f;
+  }
+  .controls,
+  .controls .search {
+    width: 100%;
+  }
+  .entry {
+    font-size: 0.94rem;
+    gap: 8px;
+  }
+  .pair {
+    gap: 7px;
+  }
+}
+</style>

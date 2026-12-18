@@ -1,6 +1,10 @@
 # Roundbook · MMA statistics
 
-A Vue 3 and Flask learning project covering the Day 1–70 roadmap. Independent of UFC. **The entire season is fictional**, including the rankings, event results and looping commentary. The demo calendar is fixed in December 2026. There is no licensed live feed or public deployment.
+The opening page is a searchable UFC archive with 9,048 bouts, 801 events and 2,794 fighter entries from November 1993 through December 12, 2026. This independent Vue and Flask project uses a [bundled UFCStats snapshot](backend/archive/README.md). There is no live feed. Search for Khabib Nurmagomedov, open UFC 254, then follow the opponent link. The 13 wins shown are UFC-only. Results from other promotions are excluded.
+
+Open /history/fighters or /history/events. Search by name or event city, select a year and open a row for details. Flask serves /api/history/fighters and /api/history/events with q, year and page parameters. For example, /api/history/fighters/jon-jones returns individual results, including the no contest. The archive works without a database import.
+
+**Demo season** opens /demo. The separate practice pages use fictional rankings, analytics, accounts with saved demo fighters and simulated commentary. The following exercises use this mode.
 
 Start on the overview, switch divisions, search for North in Rankings and open Ari Vale. Compare the 12–2–1 career record with 8–2–1 in UFC only. Expand a fight to see each round. Use Analytics to compare rates, or Replay to follow simulated commentary. An account is optional for saving fighters.
 
@@ -50,7 +54,7 @@ Read [the 70 short exercises](LEARN.md) in order or start with a feature. The fi
 
 ## Verify
 
-From backend run `.\.venv\Scripts\python.exe -m unittest -v` for nine isolated SQLite tests. From frontend run `npm test` and `npm run build` for three JavaScript tests and the production assets in dist.
+From backend run `.\.venv\Scripts\python.exe -m unittest -v` for 13 tests covering the archive and isolated SQLite demo. From frontend run `npm test` and `npm run build` for three JavaScript tests and the production assets in dist.
 
 Optional browser test from the project root with both development servers running and a disposable demo database. It creates a random test account.
 
