@@ -2,7 +2,7 @@
 Updated: 2026-12-19. Source: current project planning conversation.
 
 ## Goal and decisions
-Build an independent Cricinfo-like UFC website for fighter profiles, career records, streaks, fight histories, upcoming cards, results, rankings and live updates. User explicitly chose Nuxt over Next.js and requested a three-month beginner-friendly daily learning/build roadmap including advanced features. Proposed stack: Nuxt/Vue Composition API, Tailwind, Pinia, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, WebSockets, charts, Docker and GitHub Actions. Working directory name is ufc-platform.
+Build an independent Cricinfo-like UFC website for fighter profiles, career records, streaks, fight histories, upcoming cards, results, rankings and live updates. User chose standalone Vue 3 with Vite and Flask and requested a three-month beginner-friendly daily learning/build roadmap including advanced features. Proposed stack: Vue Composition API, Tailwind, Pinia, Flask, PostgreSQL, SQLAlchemy, Alembic, Redis, WebSockets, charts, Docker and GitHub Actions. Working directory name is ufc-platform.
 
 ## Roadmap (84 core days + 6 proposed buffer days)
 Each day pairs learning with implementation. Suggested six-hour schedule: 1.5h learning, 4h coding/testing, 0.5h notes.
@@ -10,9 +10,9 @@ Each day pairs learning with implementation. Suggested six-hour schedule: 1.5h l
 | Days | Daily learning and deliverables, in order |
 |---|---|
 | 1–7 | Vue setup; directives/fighter card; reactivity/stats; props/emits/stat table; lifecycle/watchers; composables; homepage |
-| 8–14 | Nuxt routing; dynamic fighter routes; SSR/SEO; useFetch/mock data; Tailwind responsiveness; layouts/event page; frontend integration |
+| 8–14 | Vue Router; dynamic fighter routes; page metadata and SEO; fetch/mock data; Tailwind responsiveness; layouts/event page; frontend integration |
 | 15–21 | Pinia/rankings; search; debounce; charts; skeletons; error states; polished fighter page |
-| 22–28 | FastAPI setup; list endpoint; detail endpoint; Pydantic; CRUD; service structure; API integration/tests |
+| 22–28 | Flask application structure; list endpoint; expand detail endpoint; request validation; CRUD; service structure; API integration/tests |
 | 29–35 | Normalization/schema; PostgreSQL setup; SQL CRUD; relationships; joins/history; indexes; database connection |
 | 36–42 | SQLAlchemy; Alembic; fight service; repository layer; pagination; filters; integrated backend |
 | 43–49 | Provider evaluation; async fetching; ETL/import; scheduling; caching; Redis; sync tests |
@@ -28,4 +28,16 @@ Core entities: fighters, events, fights, fight participants/results, round stati
 
 ## Current state
 2026-12-19 · Day 1 complete. Initialized local Git on main. Built Nuxt 4 with JavaScript and a fictional professional record in frontend/app/app.vue and fighter.js. Node 24.24.0, npm 11.21.3. npm test passed (1), npm run build passed, local production HTTP response verified Mock data, Ari Vale, 12 wins, 2 losses, 1 draw and 0 no contests. Public release authorized for 23f2004548/UFC on main. GitHub visibility and write access verified.
-Next Day 2: learn v-for and v-if by rendering a list of mock fighter cards with optional nicknames.
+2026-12-19 · Day 1 revision. Replaced Nuxt with client-rendered Vue 3 and Vite. Flask serves a mock record at GET /api/fighters/ari-vale. Verified two Flask tests, two JavaScript tests, production build, proxied HTTP response and Chromium retry followed by layout checks at 360 and 1280px. No deployment. Superseded by the Day 1–70 work below.
+
+## 2026-12-19 · Days 1–70 implementation
+
+The user requested the full range and authorized publishing to 23f2004548/UFC main. Roundbook is the demo name. Standalone Vue 3, Vue Router, Pinia, Tailwind, Flask and SQLAlchemy replace the original Nuxt setup. See LEARN.md for individual exercises, README.md for setup and OPERATIONS.md for optional services and provider evaluation.
+
+- Days 1–21: responsive overview, event pages, searchable division rankings, dynamic profiles, metadata, career and UFC splits, charts and loading/error states.
+- Days 22–42: validated API, admin management for unlinked fighters, migration, relational data, ordered joins, indexes, pagination, filters and computed histories.
+- Days 43–56: repeatable fictional season, async JSON adapter, scheduled sync, Redis cache, session accounts, CSRF, rate limits, role checks and favorites.
+- Days 57–70: Socket.IO commentary, Redis broadcaster, reconnect, pause/resume, round breakdowns, derived statistics, radar and comparison bars.
+- Verified nine backend tests, three JavaScript tests, npm ci and Vite build. Ran migrations, imports and Chromium checks using SQLite and PostgreSQL with Redis. Tested the full demo at 1280 and 360 pixels including reconnect and persistent favorites. Fixed an empty home leaderboard and added a division-switch regression check.
+- Limits: fictional season only. HTTP adapter tested with a mock transport. No commercial feed, deployment, production load test or Docker Desktop verification. Five reads load a full demo season. Pagination happens after the snapshot. No claim of completed study time.
+- Next: Day 71 dataset design is outside this delivery. Keep fictional data separate from any future licensed material.
