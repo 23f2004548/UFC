@@ -82,3 +82,11 @@ Passed 12 backend tests, 4 frontend tests, production and static builds, desktop
 Built the initial test-signed Roundbook.apk from the roundbook-mobile branch. Verified APK signatures v2 and v3 and exercised offline bundled pages at phone width with Chromium. No Android hardware or emulator test. The hosted web edition deployed successfully to the existing URL using a Worker with D1. Admin privileges require explicit configuration. Full photo coverage remains unavailable.
 
 Found newer Vercel, database and analytics changes on main. Preserved them and integrated the Android build, phone navigation and export compatibility separately. The Actions workflow publishes public statistics for the Worker without publishing user accounts. Next check the first data release and physical-device behavior. Keep production signing credentials out of the repository.
+
+## 2026-12-19 — Phase 1 release
+
+Published the hosted Vue archive with ChatGPT account recovery links, owner dashboard access via private hosting settings, and database-backed corrections. Owner sign-in still needs a real account check. Added standalone Flask recovery codes, mobile layout improvements and deferred loading for heavy views. Android 1.1.0 uses a separate test package with local favorites.
+
+Added nine portrait mappings (613 total). Keep initials when unavailable. Checked 215 defense dates against the archive and added sources for 14 repeat wins. Independent verification of all title bouts and full licensed portrait coverage remain open.
+
+Passed 16 Python, 4 frontend and 3 hosted worker tests. Replaying UFC 335 restored 9,035 to 9,048 bouts. Confirmed public data revision matches release.txt. Verify the next scheduled run after a new card. Hosted artifact validated and deployment succeeded. APK v2/v3 signatures and offline Chromium tests passed. Physical Android device testing remains open.

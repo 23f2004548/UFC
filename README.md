@@ -109,3 +109,19 @@ unset STORE_PASS
 ```
 
 Expected output includes Roundbook.apk and successful APK verification. An optional ECJ environment variable can point to the Eclipse compiler JAR instead of using javac. Run CHROMIUM=/path/to/chromium python tests/mobile.py with Playwright installed to check the APK's bundled pages. This exercises the web UI without emulating the Android OS.
+
+### Phase 1 checks and accounts
+
+On the hosted site, open Account and sign in with ChatGPT. Use your existing provider for Google sign-in or password recovery. The dashboard appears for the configured owner. Deploy hosting/worker.mjs only behind the trusted identity gateway with its DB binding and migrations. Keep ADMIN_SIGNIN_EMAIL in private hosting settings. ADMIN_USER_ID takes precedence if configured.
+
+Standalone Flask users can create a recovery code in Account before losing access. Store it privately. It expires after 90 days. Changing the password invalidates existing codes and sessions. The offline Android edition stores favorites locally and has no hosted sign-in.
+
+Run from the repository root with backend dependencies installed and the Python environment active.
+
+```bash
+(cd backend && python -m unittest && python check_refresh.py)
+node --test hosting/worker.test.mjs
+(cd frontend && npm ci && npm test && npm run build)
+```
+
+The replay removes the newest card from a temporary snapshot and checks that restoring it increases the bout count. A successful replay checks the archive logic. Confirm the scheduled job independently in GitHub Actions after the next event.

@@ -13,3 +13,4 @@ backend/instance/
 *.idsig
 *.jks
 *.p12
+cloud-dist/

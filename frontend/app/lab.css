@@ -209,11 +209,78 @@
 .night .lab input {
   background: #151b25;
 }
-@media(max-width:760px){
- .mast nav{display:none}
- .mast .wrap{padding:0;min-height:55px}
- body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .utility input,.controls input,.controls select{font-size:16px}
- .tabs button{min-height:44px}
- main{overflow-wrap:anywhere}
+@media (max-width: 760px) {
+  .mast nav {
+    display: none;
+  }
+  .mast .wrap {
+    padding: 0;
+    min-height: 55px;
+  }
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .utility input,
+  .controls input,
+  .controls select {
+    font-size: 16px;
+  }
+  .tabs button {
+    min-height: 44px;
+  }
+  main {
+    overflow-wrap: anywhere;
+  }
+}
+.rank-details {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.rank-details summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .phone a,
+  .phone button {
+    touch-action: manipulation;
+  }
+  .phone a:active,
+  .phone button:active {
+    background: #393f49;
+  }
+  .utility .wrap {
+    min-height: 48px;
+    gap: 10px;
+  }
+  .utility .finder {
+    min-width: 0;
+    flex: 1;
+  }
+  .utility .finder input {
+    width: 100%;
+    max-width: 100%;
+  }
+  .login input,
+  .login textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .login button,
+  .utility button {
+    min-height: 44px;
+  }
+  .rank-details {
+    padding: 12px;
+  }
+  .rank-details select {
+    max-width: 100%;
+  }
+  .archive .entry,
+  .story {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100px;
+  }
 }

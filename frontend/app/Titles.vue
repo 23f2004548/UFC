@@ -9,6 +9,7 @@ const s = useSeason(),
 const belts = computed(() =>
   [...new Set(s.atlas.titles.map((t) => t.belt))].sort(),
 );
+import reviewed from "./titleSources.json";
 import defenses from "./defenses.json";
 const verified = {
   ...Object.fromEntries(
@@ -20,6 +21,7 @@ const verified = {
       },
     ]),
   ),
+  ...reviewed,
   b35e47f2f58ef026: {
     value: "Defense",
     source:
@@ -65,6 +67,9 @@ watch([belt, q, filter], () => (limit.value = 20));
         <option>All results</option>
         <option>Defense</option>
         <option>Possible defense</option>
+        <option>New champion</option>
+        <option>Draw</option>
+        <option>No contest</option>
         <option>Title win</option>
       </select>
     </div>
@@ -74,7 +79,8 @@ watch([belt, q, filter], () => (limit.value = 20));
     <div class="record" v-for="t in rows.slice(0, limit)" :key="t.id">
       <small>{{ t.day }} · {{ t.belt }}</small
       ><RouterLink :to="'/fight/' + t.id">{{ t.names.join(" vs ") }}</RouterLink
-      ><strong>{{ s.people[t.winner]?.name }} · {{ status(t) }}</strong
+      ><strong
+        >{{ s.people[t.winner]?.name || "No winner" }} · {{ status(t) }}</strong
       ><a v-if="edit(t)" :href="edit(t).source" target="_blank" rel="noopener"
         >Source ↗</a
       >

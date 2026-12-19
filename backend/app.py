@@ -1,6 +1,8 @@
 import os
 import re
 import secrets
+import hmac
+from itsdangerous import URLSafeTimedSerializer, BadData
 
 from flask import Flask, abort, jsonify, request, session
 from flask_limiter import Limiter
@@ -61,7 +63,29 @@ def body():
 
 @login.user_loader
 def load_user(uid):
-    return db.session.get(User, int(uid))
+    user = db.session.get(User, int(uid))
+    if user and hmac.compare_digest(session.get("login_version", ""), version(user)):
+        return user
+    return None
+
+
+def version(user):
+    return hmac.digest(app.secret_key.encode(), user.password_hash.encode(), "sha256").hex()
+
+
+def recovery_serializer(user):
+    return URLSafeTimedSerializer(app.secret_key, salt="roundbook-recovery:" + version(user))
+
+
+@app.post("/api/recovery")
+@limiter.limit("4 per hour")
+@login_required
+def issue_recovery():
+    password = body().get("password")
+    if not isinstance(password, str) or len(password) > 128 or not check_password_hash(current_user.password_hash, password):
+        abort(403, "Confirm your current password")
+    code = recovery_serializer(current_user).dumps([current_user.id, secrets.token_urlsafe(16)])
+    return jsonify(code=code)
 
 
 @app.get("/api/session")
@@ -102,6 +126,27 @@ def auth(action):
         except IntegrityError:
             db.session.rollback()
             abort(409, "Username unavailable")
+    elif action == "reset":
+        user = db.session.scalar(db.select(User).filter_by(username=name))
+        code = data.get("code")
+        invalid = "Invalid or expired recovery code"
+        if not user or not isinstance(code, str) or len(code) > 512:
+            abort(400, invalid)
+        try:
+            uid, _ = recovery_serializer(user).loads(code, max_age=90 * 86400)
+        except (BadData, ValueError, TypeError):
+            abort(400, invalid)
+        if uid != user.id:
+            abort(400, invalid)
+        changed = db.session.execute(db.update(User).where(
+            User.id == uid, User.password_hash == user.password_hash
+        ).values(password_hash=generate_password_hash(password)))
+        if changed.rowcount != 1:
+            db.session.rollback()
+            abort(400, invalid)
+        db.session.commit()
+        session.clear()
+        return account()
     elif action == "login":
         user = db.session.scalar(db.select(User).filter_by(username=name))
         if not user or not check_password_hash(user.password_hash, password):
@@ -109,6 +154,7 @@ def auth(action):
     else:
         abort(404)
     session.clear()
+    session["login_version"] = version(user)
     login_user(user)
     return account()
 

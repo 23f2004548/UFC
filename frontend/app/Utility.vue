@@ -12,12 +12,17 @@ const s = useSeason(),
   field = ref(),
   open = ref(false),
   install = ref(null);
-const dark = ref(localStorage.roundbookTheme === "dark");
+const dark = ref(false);
+try {
+  dark.value = localStorage.roundbookTheme === "dark";
+} catch {}
 watch(
   dark,
   (v) => {
     document.documentElement.classList.toggle("night", v);
-    localStorage.roundbookTheme = v ? "dark" : "light";
+    try {
+      localStorage.roundbookTheme = v ? "dark" : "light";
+    } catch {}
   },
   { immediate: true },
 );
@@ -69,7 +74,11 @@ function capture(e) {
 onMounted(() => {
   window.addEventListener("keydown", shortcut);
   window.addEventListener("beforeinstallprompt", capture);
-  if (import.meta.env.PROD && import.meta.env.VITE_ANDROID !== "1" && "serviceWorker" in navigator)
+  if (
+    import.meta.env.PROD &&
+    import.meta.env.VITE_ANDROID !== "1" &&
+    "serviceWorker" in navigator
+  )
     navigator.serviceWorker.register("/sw.js");
   api("history/atlas")
     .then((v) => (s.atlas = v))

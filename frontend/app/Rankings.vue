@@ -1,5 +1,7 @@
 <script setup>
-import RankGraph from "./RankGraph.vue";
+import { defineAsyncComponent } from "vue";
+const RankGraph = defineAsyncComponent(() => import("./RankGraph.vue"));
+const showGraph = ref(false);
 import { computed, ref } from "vue";
 import { api, score } from "./fighter";
 import rankings from "./rankings.json";
@@ -83,7 +85,10 @@ async function choose(t) {
 </script>
 <template>
   <h1>Rankings</h1>
-  <RankGraph />
+  <details class="rank-details" @toggle="showGraph ||= $event.target.open">
+    <summary>Explore historical rankings</summary>
+    <RankGraph v-if="showGraph" />
+  </details>
   <div class="tabs">
     <button
       v-for="t in ['Men', 'Women', 'Record book']"

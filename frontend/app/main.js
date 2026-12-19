@@ -12,12 +12,12 @@ import "./style.css";
 import "./lab.css";
 import App from "./app.vue";
 import Home from "./Home.vue";
-import History from "./History.vue";
-import Fight from "./Fight.vue";
-import Rankings from "./Rankings.vue";
-import Compare from "./Compare.vue";
-import Schedule from "./Schedule.vue";
-import Account from "./Account.vue";
+const History = () => import("./History.vue");
+const Fight = () => import("./Fight.vue");
+const Rankings = () => import("./Rankings.vue");
+const Compare = () => import("./Compare.vue");
+const Schedule = () => import("./Schedule.vue");
+const Account = () => import("./Account.vue");
 const router = createRouter({
   history:
     import.meta.env.VITE_PUBLIC_ARCHIVE === "1"
