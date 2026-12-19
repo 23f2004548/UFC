@@ -16,3 +16,8 @@ class Favorite(db.Model):
     __tablename__ = "archive_favorite"
     account = db.Column(db.ForeignKey("account.id"), primary_key=True)
     fighter = db.Column(db.String(160), primary_key=True)
+
+
+class HiddenPortrait(db.Model):
+    __tablename__ = "hidden_portrait"
+    fighter = db.Column(db.String(160), primary_key=True)

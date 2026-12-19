@@ -76,3 +76,9 @@ Approved public GitHub push and free publication using public data. Static Vue e
 Implemented archive update validation and scheduled workflow, permitted local rankings import with history, per-bout trends, radar chart, countdowns and saved-fighter notifications. Added banner styling and the missing Saint Denis Commons reference. 547 portraits mapped, 2,247 initials. No verified public in-app live feed. Links open official coverage and recorded stats remain labeled final.
 
 Passed 12 backend tests, 4 frontend tests, production and static builds, desktop/mobile Chromium checks and a same-snapshot staged import. Static preview showed the homepage, chart and countdowns. Next verify first upstream workflow run, republish static data after changes, review portrait identities and source licensed live stats. No rankings scraping.
+
+## 2026-12-19 — Phase 2 and Android
+
+User authorized push and free deployment of 9–20 and requested mobile. Published Worker edition at the existing public URL with optional ChatGPT login, D1 favorites, admin portrait moderation, PWA, dark theme and phone tabs. No administrator assigned. Added title history, selected defenses, weekly charts through June 16 2026, fight timeline, stats, host atlas, search and the GitHub Actions data release path. 562 photo mappings, 2,232 use initials. Public results still depend on validated upstream changes. Verify the first workflow run and real sign-in separately.
+
+Built test-signed Android 1.0.0 from mobile/build.sh with 9,048 offline bouts. Local favorites only. Signature verification passed. Browser tests exercised the APK pages offline, not an Android device. Use a permanent signing key before distribution. Passed 13 Python, 4 frontend and 2 Worker tests, builds, desktop and mobile browser routes. Next work includes physical device QA and additional licensed portraits.

@@ -8,3 +8,10 @@ __pycache__/
 .nuxt/
 .output/
 backend/instance/
+frontend/public/icon-*.png
+cloud-dist/
+
+*.apk
+*.idsig
+*.jks
+*.p12

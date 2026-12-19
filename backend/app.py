@@ -18,9 +18,10 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from models import db, User, Favorite
+from models import db, User, Favorite, HiddenPortrait
 
 from history import history, archive
+import explore  # register archive exploration before blueprint setup
 
 app = Flask(__name__)
 app.register_blueprint(history)
@@ -76,7 +77,8 @@ def account():
                 )
             ),
         )
-    return jsonify(user=user, csrf=generate_csrf())
+    return jsonify(user=user, csrf=generate_csrf(),
+                   hidden=list(db.session.scalars(db.select(HiddenPortrait.fighter))))
 
 
 @app.post("/api/auth/<action>")
@@ -122,6 +124,21 @@ def favorite(slug):
         db.session.add(Favorite(account=current_user.id, fighter=slug))
     elif request.method == "DELETE" and item:
         db.session.delete(item)
+    db.session.commit()
+    return account()
+
+
+@app.route("/api/admin/hidden/<slug>", methods=["PUT", "DELETE"])
+@login_required
+def hide_portrait(slug):
+    if not current_user.admin:
+        abort(403)
+    if slug not in archive()["fighters"]:
+        abort(404)
+    if request.method == "PUT":
+        db.session.merge(HiddenPortrait(fighter=slug))
+    else:
+        db.session.execute(db.delete(HiddenPortrait).where(HiddenPortrait.fighter == slug))
     db.session.commit()
     return account()
 

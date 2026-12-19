@@ -1284,3 +1284,212 @@ body {
 .fixture.fixture-poster b {
   font-variant-numeric: tabular-nums;
 }
+.utility {
+  background: #20252d;
+  color: white;
+  padding: 10px 0;
+}
+.utility .wrap,
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mode {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mast nav {
+  gap: 17px;
+}
+.detail {
+  margin: 18px 0;
+}
+.trail {
+  overflow: auto;
+  padding: 10px 0;
+}
+.trail a {
+  text-align: center;
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 16px;
+  margin: 15px 0;
+}
+.breakdown b {
+  display: block;
+  margin: 6px 0;
+}
+.breakdown > div {
+  border-left: 3px solid #ee5136;
+  padding-left: 12px;
+}
+:root.night {
+  color-scheme: dark;
+  color: #f4f5f9;
+  --rule: #38424e;
+  --accent: #ff8065;
+  --ink: #10141b;
+  background: #0d1016;
+}
+.night body {
+  background: #0d1016;
+}
+.night
+  :is(
+    .panel,
+    .ticker,
+    .tiles > div,
+    .strip,
+    .search,
+    input,
+    select,
+    .suggest,
+    .tabs button,
+    .champion
+  ) {
+  background: #1b212b;
+  color: #f3f4f6;
+  border-color: var(--rule);
+}
+.night :is(.tabs button[aria-pressed="true"], .tabs button:hover) {
+  background: #a62e1c;
+  color: white;
+}
+.night
+  :is(
+    small,
+    .caption,
+    .rank-no,
+    .meta,
+    .controls label,
+    .ticker a,
+    .metric,
+    .cardline small,
+    .pair,
+    .position,
+    .numbers,
+    .muted,
+    footer,
+    p
+  ) {
+  color: #c0cad6;
+}
+.night .radar svg {
+  background: #e8eef2;
+  border-radius: 12px;
+}
+.night .radar span {
+  color: #f4f4f5 !important;
+}
+.night .archive .cards .entry:not(.poster):hover,
+.night .cardline:hover {
+  background: #2b3544;
+}
+.night .btn:not(.bill .btn) {
+  background: #b63420;
+  color: #fff;
+}
+.night .utility input {
+  background: #0f141c;
+}
+@media (max-width: 1100px) {
+  .mast nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .mast nav a {
+    height: 45px;
+    flex-shrink: 0;
+  }
+  .mast .wrap {
+    padding-top: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .finder {
+    min-width: 0;
+  }
+  .utility input {
+    font-size: 13px;
+  }
+  .breakdown {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .breakdown > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .detail select {
+    max-width: 100%;
+  }
+  .detail .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .mast nav {
+    display: none;
+  }
+  .mast .wrap {
+    padding: 0;
+    min-height: 55px;
+  }
+  .utility {
+    position: sticky;
+    top: 0;
+    z-index: 55;
+  }
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .ticker .wrap {
+    scroll-snap-type: x proximity;
+  }
+  .ticker a {
+    scroll-snap-align: start;
+  }
+  .utility input,
+  .controls input,
+  .controls select {
+    font-size: 16px;
+  }
+  .utility input {
+    padding: 7px 9px;
+  }
+  .utility .mode {
+    min-height: 42px;
+  }
+  .detail select {
+    min-width: 0;
+  }
+  .detail label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .detail .controls {
+    flex-wrap: wrap;
+  }
+  .trail a {
+    min-width: 44px;
+  }
+  .tabs button {
+    min-height: 44px;
+  }
+  main {
+    overflow-wrap: anywhere;
+  }
+  footer {
+    row-gap: 14px;
+  }
+}

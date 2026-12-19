@@ -11,3 +11,4 @@
 !backend/archive/**
 !backend/migrations/**
 **/__pycache__
+!frontend/icons.mjs

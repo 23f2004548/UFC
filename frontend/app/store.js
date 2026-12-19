@@ -8,6 +8,7 @@ export const useSeason = defineStore("archive", {
     measured: 0,
     revision: null,
     user: null,
+    hidden: [],
     csrf: "",
     notice: "",
     error: "",

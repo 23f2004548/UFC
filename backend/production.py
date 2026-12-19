@@ -17,6 +17,6 @@ def health():
 def spa(path=""):
     if path == "api" or path.startswith("api/"):
         abort(404)
-    if path.startswith(("assets/", "portraits/")) or path == "arena.webp":
+    if path.startswith(("assets/", "portraits/")) or path in ("arena.webp", "sw.js", "manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"):
         return send_from_directory(DIST, path)
     return send_from_directory(DIST, "index.html")

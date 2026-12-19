@@ -42,7 +42,7 @@ Run `.\.venv\Scripts\python.exe -m unittest -v` in backend. Run `npm test` and `
 
 ## Portraits and event art
 
-The circular image before each name is keyed by the archive fighter ID. The [photo manifest](frontend/app/portraits.json) maps 547 entries to Wikimedia Commons photos, including 77 bundled thumbnails and 470 remote images. Matches use article names and MMA descriptions, so a photo may need correction. The other 2,247 entries show initials. Initials also remain visible if a remote image fails. External thumbnails load directly from Wikimedia when needed.
+The circular image before each name is keyed by the archive fighter ID. The [photo manifest](frontend/app/portraits.json) maps 562 entries to Wikimedia Commons photos, including 77 bundled thumbnails and 485 remote images. Matches use article names and MMA descriptions, so a photo may need correction. The other 2,232 entries show initials. Initials also remain visible if a remote image fails. External thumbnails load directly from Wikimedia when needed.
 
 Visit /credits for searchable photographer credits, file pages and licensing. Images retain the licenses specified per file, including attribution and share-alike terms where applicable. Display crops and resized thumbnails are identified there. The original generated arena illustration is shared across event banners and does not represent a particular venue or official poster.
 
@@ -86,3 +86,32 @@ python -m http.server 8080 --directory frontend/dist
 ```
 
 Open http://localhost:8080/ in a modern browser. Republish frontend/dist after archive changes. GitHub updates alone do not refresh the static host.
+
+## Mobile and Phase 2
+
+The [public app](https://roundbook-ufc.ornatesesame512.chatgpt.site) supports home-screen installation. A bottom tab bar and More menu appear at phone widths. Use My fighters to sign in with ChatGPT for cloud favorites. Guests use browser storage. Guest and signed-in lists are separate. Dark mode is remembered on the device.
+
+The Android edition packages the same Vue UI, offline archive and 77 embedded thumbnails in a WebView. It keeps favorites on the device. Online portraits and external links need a connection. Use Android 8+ with an updated Android System WebView. There is no Play Store listing. The initial APK is test-signed. For future releases use your own stable signing key kept outside Git. Replacing a test build signed with a different key requires uninstalling it, which clears local favorites.
+
+### Build Android in Bash
+
+Install frontend and backend dependencies as above. Use JDK 21, Android platform 35, Android Build Tools 35, zip, and an existing private single-key keystore. Run from the repository root with the Python environment active.
+
+```bash
+export SDK_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+export KEYSTORE="$HOME/roundbook.p12"
+read -rs -p "Keystore password " STORE_PASS
+export STORE_PASS
+bash mobile/build.sh
+unset STORE_PASS
+```
+
+Expected output includes Roundbook.apk and successful APK verification. An optional ECJ environment variable can point to the Eclipse compiler JAR instead of using javac. Run CHROMIUM=/path/to/chromium python tests/mobile.py with Playwright installed to check the APK's bundled pages. This exercises the web UI without emulating the Android OS.
+
+### Data and controls
+
+- Fight atlas uses [Natural Earth land](https://www.naturalearthdata.com/) and approximate host-country markers. Search by fighter to see where they competed. The map does not infer birthplace.
+- Profile charts use [TidyTuesday / fightr weekly data](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07) through June 16, 2026. Pass ufc_rankings_dataset.csv to python backend/build_ranks.py to rebuild. Missing weeks are gaps. Name matching can miss aliases. Championship results use the recorded title designation. Defense streaks are selected historical examples, separate from results.
+- Public hosting uses a Worker and D1. Build with VITE_PUBLIC_ARCHIVE=1 VITE_CLOUD=1 npm run build from frontend, then python backend/export_public.py and node hosting/build.mjs from the root. Use the hosting gateway identity headers only behind the trusted gateway. The DB binding uses hosting/drizzle. Set ADMIN_USER_ID to a verified site-scoped user ID in server configuration for portrait review. No visitor becomes admin by default. Flask uses its existing admin flag. The /admin dashboard hides and restores portraits and reports data coverage.
+- The workflow publishes tested public statistics to the roundbook-data branch and records the exact revision in backend/archive/release.txt. On fresh loads the hosted app checks that pointer and uses one snapshot for all pages. The bundled export is used if the release cannot be selected. New features, ranking imports, schedule changes and APK updates require a rebuild.

@@ -1,3 +1,13 @@
+try {
+  if (localStorage.getItem("roundbook-theme") === "dark")
+    document.documentElement.classList.add("night");
+} catch {}
+if (
+  import.meta.env.PROD &&
+  import.meta.env.VITE_ANDROID !== "1" &&
+  "serviceWorker" in navigator
+)
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
 import Portrait from "./Portrait.vue";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
@@ -43,6 +53,21 @@ const router = createRouter({
     { path: "/rankings", name: "Rankings", component: Rankings },
     { path: "/compare", name: "Compare", component: Compare },
     { path: "/schedule", name: "Schedule", component: Schedule },
+    {
+      path: "/titles",
+      name: "Championships",
+      component: () => import("./Explore.vue"),
+    },
+    {
+      path: "/map",
+      name: "Fight atlas",
+      component: () => import("./Explore.vue"),
+    },
+    {
+      path: "/admin",
+      name: "Data management",
+      component: () => import("./Admin.vue"),
+    },
     { path: "/news", name: "News", component: Schedule },
     { path: "/account", name: "My fighters", component: Account },
     {

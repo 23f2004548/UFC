@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '37 9 * * 0,1,4'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/results.yml', 'backend/export_public.py']
 permissions:
   contents: write
 concurrency: roundbook-archive
@@ -16,9 +19,30 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
-      - run: python backend/update_archive.py
+      - if: github.event_name != 'push'
+        run: python backend/update_archive.py
       - run: cd backend && python -m unittest
+      - run: python backend/export_public.py
       - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f frontend/dist/data
+          tree=$(git write-tree --prefix=frontend/dist/data/)
+          git restore --staged frontend/dist/data
+          if git ls-remote --exit-code origin refs/heads/roundbook-data; then
+            git fetch origin roundbook-data
+            parent=$(git rev-parse FETCH_HEAD)
+            if [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
+              release=$parent
+            else
+              release=$(git commit-tree "$tree" -p "$parent" -m "Publish validated statistics")
+            fi
+          else
+            release=$(git commit-tree "$tree" -m "Publish validated statistics")
+          fi
+          git push origin "$release:refs/heads/roundbook-data"
+          echo "$release" > backend/archive/release.txt
+          git add backend/archive/release.txt
           git add backend/archive/ufc_*.csv.gz backend/archive/revision.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"

@@ -1,4 +1,7 @@
 <script setup>
+import Career from "./Career.vue";
+import { defineAsyncComponent } from "vue";
+const RankGraph = defineAsyncComponent(() => import("./RankGraph.vue"));
 import Trends from "./Trends.vue";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -322,6 +325,8 @@ watch(() => route.fullPath, load, { immediate: true });
         </section>
       </template>
 
+      <Career v-if="fighters" :fighter="item" />
+      <RankGraph v-if="fighters" :id="item.id" />
       <Trends v-if="fighters" :fighter="item" :key="item.id" />
       <h2>{{ fighters ? "Fight history" : "Event results" }}</h2>
       <div class="panel">

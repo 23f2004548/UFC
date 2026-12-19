@@ -24,11 +24,26 @@ async function submit() {
   <template v-if="s.user">
     <div class="heading">
       <h1>{{ s.user.username }}</h1>
-      <small v-if="s.user.local">Saved in this browser only</small
+      <a
+        v-if="s.user.cloud"
+        target="_top"
+        href="/signout-with-chatgpt?return_to=%2F"
+        >Sign out</a
+      ><small v-else-if="s.user.local">Saved in this browser only</small
       ><button v-else class="btn dark" @click="s.change('auth/logout')">
         Sign out
       </button>
     </div>
+    <p v-if="s.user.signIn">
+      <a
+        class="btn"
+        target="_top"
+        href="/signin-with-chatgpt?return_to=%2F%23%2Faccount"
+        >Sign in with ChatGPT</a
+      >
+      Save fighters across devices. Guest saves stay on this browser.
+    </p>
+    <p v-if="s.user.cloud">Your favorites sync across devices.</p>
     <Alerts :key="s.user.username" />
     <h2>Saved fighters</h2>
     <div class="panel">

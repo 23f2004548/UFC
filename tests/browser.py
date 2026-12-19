@@ -42,6 +42,21 @@ with sync_playwright() as pw:
         p.screenshot(path=os.environ["SCREEN"])
     p.get_by_text("Fight center", exact=True).click()
     p.locator(".scoreboard").wait_for()
+    p.get_by_label("Search fighters and events").fill("khabib")
+    p.locator(".suggest a").first.wait_for()
+    p.get_by_label("Search fighters and events").press("Enter")
+    p.get_by_label("Published ranking date").wait_for()
+    p.get_by_label("Analytics period").select_option("3")
+    assert p.locator(".trail a").count() == 13
+    p.get_by_role("button", name="Dark").click()
+    assert p.locator("html").get_attribute("class") == "night"
+    visit("/titles", ".cardline")
+    p.get_by_label("Search title fighters").fill("khabib")
+    assert p.locator(".cardline").count() == 4
+    visit("/map", ".atlas")
+    p.get_by_role("combobox", name="Host").select_option("Brazil")
+    assert p.locator(".cardline").count() > 0
+    p.get_by_role("button", name="Light", exact=False).first.click()
     visit("/history/fighters", ".entry")
     p.get_by_label("Search archive").fill("khabib")
     p.locator(".entry").filter(has_text="Khabib Nurmagomedov").click()
@@ -49,7 +64,7 @@ with sync_playwright() as pw:
     assert p.locator("article.entry").count() == 13
     assert p.locator(".trend").count() == 5
     p.get_by_label("Performance").select_option("td")
-    p.get_by_label("Period").select_option(label="All bouts")
+    p.locator(".trends select").last.select_option(label="All bouts")
     assert p.locator(".trend").count() == 13
     assert p.locator(".trend b").first.inner_text() != "—"
     p.get_by_text("Save fighter", exact=True).click()
@@ -57,12 +72,12 @@ with sync_playwright() as pw:
     p.get_by_label("Username").fill("reader_" + secrets.token_hex(4))
     p.locator("input[type=password]").fill(secrets.token_hex(16))
     p.locator("button[type=submit]").click()
-    p.get_by_text("Saved fighters").wait_for()
+    p.get_by_role("heading", name="Saved fighters",exact=True).wait_for()
     visit("/history/fighters/khabib-nurmagomedov", "article")
     p.get_by_text("Save fighter", exact=True).click()
     p.get_by_role("button", name="Saved", exact=True).wait_for()
     visit("/account", ".cardline")
-    p.get_by_text("Notifications", exact=False).first.wait_for()
+    p.get_by_role("heading",name="Notifications").first.wait_for()
     p.get_by_text("Khabib Nurmagomedov", exact=True).click()
     p.locator("article.entry").first.get_by_text("Stats", exact=True).click()
     p.get_by_text("Round 1", exact=True).click()
@@ -98,6 +113,8 @@ with sync_playwright() as pw:
         ("/fight/59eea37af7efb06c", ".duel"),
         ("/rankings", ".cardline"),
         ("/compare", ".duel"),
+        ("/titles", ".cardline"),
+        ("/map", ".atlas"),
         ("/news", ".story"),
         ("/schedule", ".fixture"),
         ("/account", ".cardline"),

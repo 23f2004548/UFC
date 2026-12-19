@@ -13,6 +13,7 @@ const overrides = import.meta.glob("./headshots/*.webp", {
   import: "default",
 });
 const photo = computed(() => {
+  if (store.hidden.includes(props.id)) return null;
   const file = overrides["./headshots/" + props.id + ".webp"];
   return file ? { url: file } : portraits[props.id];
 });
