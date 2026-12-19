@@ -41,6 +41,8 @@ def update(source=None):
     )["sha"]
     if not re.fullmatch("[a-f0-9]{40}", rev):
         raise ValueError("Bad source revision")
+    if not source and rev == json.loads(manifest.read_text())["commit"]:
+        return
     with tempfile.TemporaryDirectory(dir=ROOT.parent) as tmp:
         stage = Path(tmp)
         if source:

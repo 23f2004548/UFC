@@ -1,0 +1,211 @@
+.utility {
+  background: #222831;
+  color: #fafafa;
+  position: relative;
+  z-index: 12;
+}
+.utility .wrap,
+.finder,
+.suggest a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.utility .wrap {
+  padding: 9px 0;
+}
+.finder {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+.finder input {
+  width: 100%;
+  min-width: 0;
+  font-weight: 450;
+  min-height: 28px;
+}
+.suggest {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  width: min(92vw, 520px);
+  background: #1d232b;
+  box-shadow: 0 16px 40px #0005;
+  max-height: 62vh;
+  overflow: auto;
+}
+.suggest a,
+.suggest p {
+  padding: 12px;
+  gap: 4px;
+}
+.suggest small {
+  margin-left: auto;
+  color: #bbc5d1;
+  white-space: nowrap;
+}
+.suggest a:hover,
+.suggest .chosen {
+  background: #354150;
+  color: white;
+  box-shadow: inset 3px 0 #ff6446;
+}
+.lab {
+  margin: 18px 0;
+  padding: clamp(14px, 3vw, 28px);
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  min-width: 0;
+}
+.lab h2 {
+  margin: 0 0 14px;
+}
+.lab input:not([type="range"]),
+.lab select {
+  padding: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  max-width: 100%;
+  background: inherit;
+  color: inherit;
+}
+.lab label,
+.lab small {
+  display: block;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.lab a {
+  font-weight: 650;
+}
+.lab .record {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab .record small {
+  margin: 0;
+}
+.lab .record strong {
+  margin-left: auto;
+  color: var(--accent);
+}
+.lab .grouped {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.lab input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+}
+.night {
+  background: #0c1016;
+  color: #edf1f6;
+  --ink: #111821;
+  --rule: #35404c;
+  --accent: #ff765b;
+  color-scheme: dark;
+}
+.night
+  :is(
+    .lab,
+    .panel,
+    .ticker,
+    .ticker a,
+    .entry,
+    main input,
+    main select,
+    .tabs,
+    .controls,
+    main table,
+    main tr,
+    main th,
+    main td,
+    .search,
+    .stat,
+    .rowlink
+  ) {
+  background-color: #191f28;
+  color: #eef2f8;
+}
+.night
+  :is(main, footer, .ticker)
+  :is(p, small, .meta, .kicker, .line, dt, dd, summary, .muted) {
+  color: #bac6d5;
+}
+.night .btn {
+  background: #aa331f;
+  color: white;
+}
+.night .lab option {
+  background: #171e27;
+}
+.night main a:hover {
+  color: #ff876f;
+}
+@media (max-width: 550px) {
+  .utility .wrap {
+    gap: 10px;
+  }
+  .finder input {
+    font-size: 16px;
+  }
+  .lab .record {
+    gap: 6px;
+  }
+}
+.utility .finder input {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 0;
+}
+.utility .finder input::placeholder {
+  color: #ccd2da;
+}
+.night .ticker .ticker-label {
+  color: white;
+}
+.night body {
+  background: #0c1016;
+  color: #edf1f6;
+}
+.night .tabs button:not([aria-pressed="true"]),
+.night .tiles > div,
+.night .strip {
+  background: #283242;
+  color: #eef1f6;
+}
+.night .position,
+.night .ticker a span {
+  color: #bcc9db;
+}
+.night .ticker a span.W {
+  color: #58dcad;
+}
+.night main .warning {
+  color: #821c10;
+}
+.night .ticker a span.initials {
+  color: white;
+}
+.night .bill .btn,
+.night .hero .btn {
+  background: white;
+  color: #111821;
+}
+.night .lab select,
+.night .lab input {
+  background: #151b25;
+}

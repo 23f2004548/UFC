@@ -1,13 +1,28 @@
 <script setup>
-import photos from "./portraits.json";
+import licensed from "./portraits.json";
 import { ref, computed, watch } from "vue";
 import { useSeason } from "./store";
 const s = useSeason(),
   q = ref("");
+const photos = computed(() => ({
+  ...licensed,
+  ...Object.fromEntries(
+    Object.entries(s.edits)
+      .filter(([key]) => key.startsWith("photo:"))
+      .map(([key, edit]) => [
+        key.slice(6),
+        {
+          page: edit.source,
+          artist: "Contributor and license on Commons",
+          license: "See original file",
+        },
+      ]),
+  ),
+}));
 const limit = ref(30);
 watch(q, () => (limit.value = 30));
 const filtered = computed(() =>
-  Object.keys(photos)
+  Object.keys(photos.value)
     .filter((id) =>
       s.people[id]?.name.toLowerCase().includes(q.value.trim().toLowerCase()),
     )

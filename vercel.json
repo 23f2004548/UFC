@@ -1,6 +1,19 @@
 {
-  "buildCommand":"cd frontend && npm ci && npm run build",
-  "outputDirectory":"frontend/dist",
-  "functions":{"api/index.py":{"includeFiles":"backend/**"}},
-  "rewrites":[{"source":"/api/(.*)","destination":"/api/index"}]
+  "buildCommand": "cd frontend && npm ci && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?:history|account|events|fighters|fight|rankings|compare|schedule|news|admin|credits|titles|explore)(?:/.*)?)",
+      "destination": "/index.html"
+    }
+  ]
 }

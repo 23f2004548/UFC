@@ -1,4 +1,5 @@
 <script setup>
+import RankGraph from "./RankGraph.vue";
 import { computed, ref } from "vue";
 import { api, score } from "./fighter";
 import rankings from "./rankings.json";
@@ -82,6 +83,7 @@ async function choose(t) {
 </script>
 <template>
   <h1>Rankings</h1>
+  <RankGraph />
   <div class="tabs">
     <button
       v-for="t in ['Men', 'Women', 'Record book']"

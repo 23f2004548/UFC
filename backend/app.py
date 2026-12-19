@@ -18,7 +18,8 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from models import db, User, Favorite
+from models import db, User, Favorite, Editorial
+from sqlalchemy import inspect
 
 from history import history, archive
 
@@ -126,5 +127,55 @@ def favorite(slug):
     return account()
 
 
+
+
+
+def editorial_table():
+    Editorial.__table__.create(db.engine, checkfirst=True)
+
+
+@app.get("/api/editorial")
+def editorial():
+    if not inspect(db.engine).has_table(Editorial.__tablename__):
+        return jsonify(edits={})
+    return jsonify(edits={r.key: r.value for r in db.session.scalars(db.select(Editorial))})
+
+
+@app.route("/api/admin/<kind>/<slug>", methods=["PUT", "DELETE"])
+@login_required
+def manage(kind, slug):
+    if not current_user.admin:
+        abort(403)
+    if kind not in ("photo", "title"):
+        abort(404)
+    target = "fighters" if kind == "photo" else "bouts"
+    if slug not in archive()[target]:
+        abort(404)
+    editorial_table()
+    key = kind + ":" + slug
+    item = db.session.get(Editorial, key)
+    if request.method == "DELETE":
+        if item:
+            db.session.delete(item)
+    else:
+        data = body()
+        source = data.get("source")
+        if not isinstance(source, str) or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s]{1,1000}", source):
+            abort(400, "Provide a public HTTPS source link")
+        value = data.get("value")
+        if kind == "photo":
+            if not isinstance(value, str) or not re.fullmatch(r"https://upload\.wikimedia\.org/wikipedia/commons/[^\s?#]{1,900}\.(jpg|jpeg|png|webp)", value, re.I):
+                abort(400, "Use a direct Wikimedia Commons JPG, PNG or WebP link")
+            if not source.startswith("https://commons.wikimedia.org/wiki/File:"):
+                abort(400, "Link the Commons file page for credit")
+        elif value not in ("Defense", "New champion", "Vacant", "Retained", "No decision"):
+            abort(400)
+        db.session.merge(Editorial(key=key, value=dict(value=value, source=source)))
+    db.session.commit()
+    return editorial()
+
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
+

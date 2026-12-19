@@ -245,3 +245,27 @@ def leaders():
                     for k in ("sig", "td", "kd"):
                         row[k] += b["totals"][i][k]
     return {d: list(t.values()) for d, t in tables.items() if len(t) >= 10}
+
+@history.get("/atlas")
+@lru_cache(maxsize=1)
+def atlas():
+    events = []
+    titles = []
+    previous = {}
+    for event in reversed(list(archive()["events"].values())):
+        participants = []
+        for b in reversed(event["fights"]):
+            participants.extend(b["ids"])
+            belt = b["division"]
+            if not (belt.startswith("UFC ") and belt.endswith(" Title Bout")) or "Tournament" in belt:
+                continue
+            belt = belt[4:-11]
+            winner = b["ids"][b["outcomes"].index("W")] if "W" in b["outcomes"] else None
+            repeat = bool(winner and previous.get(belt) == winner)
+            if winner:
+                previous[belt] = winner
+            titles.append(dict(id=b["id"], day=b["day"], belt=belt, winner=winner,
+                               repeat=repeat, names=b["names"], ids=b["ids"], result=b["outcomes"][0]))
+        events.append(dict(id=event["id"], name=event["name"], day=event["day"],
+                           location=event["location"], fighters=participants))
+    return dict(events=events[::-1], titles=titles[::-1])

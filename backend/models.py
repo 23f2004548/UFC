@@ -16,3 +16,8 @@ class Favorite(db.Model):
     __tablename__ = "archive_favorite"
     account = db.Column(db.ForeignKey("account.id"), primary_key=True)
     fighter = db.Column(db.String(160), primary_key=True)
+
+class Editorial(db.Model):
+    __tablename__ = "roundbook_editorial"
+    key = db.Column(db.String(200), primary_key=True)
+    value = db.Column(db.JSON, nullable=False)

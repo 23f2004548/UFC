@@ -2,6 +2,8 @@ import { defineStore } from "pinia";
 import { api } from "./fighter";
 export const useSeason = defineStore("archive", {
   state: () => ({
+    atlas: { events: [], titles: [] },
+    edits: {},
     events: [],
     roster: [],
     coverage: null,

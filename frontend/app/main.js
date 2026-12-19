@@ -9,6 +9,7 @@ import {
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
+import "./lab.css";
 import App from "./app.vue";
 import Home from "./Home.vue";
 import History from "./History.vue";
@@ -28,6 +29,21 @@ const router = createRouter({
       ? { top: 0 }
       : false),
   routes: [
+    {
+      path: "/titles",
+      name: "Championships",
+      component: () => import("./Titles.vue"),
+    },
+    {
+      path: "/explore",
+      name: "Fight atlas",
+      component: () => import("./Atlas.vue"),
+    },
+    {
+      path: "/admin",
+      name: "Data desk",
+      component: () => import("./Admin.vue"),
+    },
     {
       path: "/credits",
       name: "Image credits",

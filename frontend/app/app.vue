@@ -1,4 +1,5 @@
 <script setup>
+import Utility from "./Utility.vue";
 import { useSeason } from "./store";
 import { useRoute } from "vue-router";
 import { UserRound } from "@lucide/vue";
@@ -37,6 +38,7 @@ const links = {
       >
     </div>
   </header>
+  <Utility />
   <div v-if="s.events.length" class="ticker">
     <div class="wrap">
       <div class="ticker-label">UFC<br />RESULTS</div>
