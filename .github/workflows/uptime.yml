@@ -1,0 +1,19 @@
+name: Roundbook uptime
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify homepage and database
+        env:
+          ROUND_BOOK_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
+        run: |
+          set -euo pipefail
+          origin="${ROUND_BOOK_ORIGIN:-https://roundbook-ufc.ornatesesame512.chatgpt.site}"
+          curl -fsS --retry 2 --max-time 20 "$origin/" | grep -i Roundbook
+          curl -fsS --retry 2 --max-time 20 "$origin/api/health" | jq -e --arg today "$(date -u +%F)" '.status == "ready" and .snapshot == $today'

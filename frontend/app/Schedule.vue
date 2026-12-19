@@ -1,6 +1,6 @@
 <script setup>
 import { fixtures, stories } from "./editorial";
-import { date } from "./fighter";
+import { date, api } from "./fighter";
 import { useRoute } from "vue-router";
 import { ArrowUpRight } from "@lucide/vue";
 const route = useRoute();
@@ -8,6 +8,36 @@ import { ref, computed, onUnmounted } from "vue";
 import { useSeason } from "./store";
 const s = useSeason();
 const now = ref(Date.now());
+const hosted = import.meta.env.VITE_CLOUD === "1";
+const feed = ref({}),
+  stale = ref(false);
+async function refresh() {
+  if (!hosted || document.hidden || route.name !== "Schedule") return;
+  try {
+    const { edits } = await api("editorial");
+    feed.value = Object.fromEntries(
+      Object.entries(edits)
+        .filter(([key]) => key.startsWith("round:"))
+        .reverse(),
+    );
+    stale.value = false;
+  } catch {
+    stale.value = true;
+  }
+}
+function describe(text) {
+  const [status, time] = text.split(" · ");
+  return (
+    (status.startsWith("Winner ")
+      ? "Winner · " + (s.people[status.slice(7)]?.name || status.slice(7))
+      : status) +
+    " · " +
+    new Date(time).toLocaleString()
+  );
+}
+refresh();
+const update = setInterval(refresh, 60000);
+onUnmounted(() => clearInterval(update));
 const clock = setInterval(() => (now.value = Date.now()), 1000);
 onUnmounted(() => clearInterval(clock));
 const upcoming = computed(() =>
@@ -91,6 +121,29 @@ function countdown(start) {
         <a :href="url" class="more">Official card &amp; live coverage ↗</a>
       </div>
     </div>
+    <section v-if="hosted" class="panel p-4 my-4">
+      <h2>Round desk</h2>
+      <p>
+        Manual updates from official event pages · Checks every minute while
+        open.
+      </p>
+      <p v-if="stale" role="alert">
+        Refresh failed. Previous reports may be out of date.
+      </p>
+      <p v-else-if="!Object.keys(feed).length">No round reports published.</p>
+      <div aria-live="polite">
+        <a
+          class="cardline"
+          v-for="(entry, key) in feed"
+          :key="key"
+          :href="entry.source"
+          >{{
+            fixtures.find((f) => f.day === key.slice(6))?.title || key.slice(6)
+          }}
+          · {{ describe(entry.value) }} ↗</a
+        >
+      </div>
+    </section>
     <h2>Latest published results</h2>
     <p>
       Archive through {{ s.coverage.last }} · Checked

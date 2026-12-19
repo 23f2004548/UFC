@@ -13,6 +13,15 @@ function read() {
   }
 }
 const seen = ref(read());
+const filter = ref("All");
+try {
+  filter.value = localStorage.alertFilter || "All";
+} catch {}
+function persist() {
+  try {
+    localStorage.alertFilter = filter.value;
+  } catch {}
+}
 const unread = computed(() => {
   const notes = [];
   for (const id of s.user.favorites) {
@@ -50,7 +59,11 @@ const unread = computed(() => {
         });
     }
   }
-  return notes.filter((n) => !seen.value.includes(n.id));
+  return notes.filter(
+    (n) =>
+      !seen.value.includes(n.id) &&
+      (filter.value === "All" || n.to.startsWith(filter.value)),
+  );
 });
 function dismiss() {
   seen.value = [...seen.value, ...unread.value.map((n) => n.id)].slice(-1000);
@@ -64,10 +77,18 @@ function dismiss() {
     <div class="heading">
       <h2>Notifications · {{ unread.length }}</h2>
       <button class="more" v-if="unread.length" @click="dismiss">
-        Mark all read
+        Mark shown read
       </button>
     </div>
-    <small
+    <label
+      >Show alerts
+      <select v-model="filter" @change="persist">
+        <option>All</option>
+        <option value="/fight/">Results</option>
+        <option value="/schedule">Upcoming fights</option>
+        <option value="/rankings">Rank changes</option>
+      </select></label
+    ><small
       >Upcoming cards, latest six events and ranking changes · Read status on
       this device</small
     >

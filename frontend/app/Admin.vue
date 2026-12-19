@@ -1,4 +1,5 @@
 <script setup>
+import Operations from "./Operations.vue";
 import { computed, ref, watch } from "vue";
 import { useSeason } from "./store";
 import portraits from "./portraits.json";
@@ -32,6 +33,21 @@ async function save(method) {
     message.value = method === "PUT" ? "Published" : "Correction removed";
   }
 }
+import { fixtures } from "./editorial";
+const selected = ref(fixtures[0]),
+  report = ref("");
+async function publish(method) {
+  const f = selected.value;
+  if (
+    await s.change("admin/round/" + f.day, method, {
+      source: f.url,
+      value: report.value,
+    })
+  ) {
+    message.value = method === "PUT" ? "Report posted" : "Report removed";
+    report.value = "";
+  }
+}
 </script>
 <template>
   <h1>Data desk</h1>
@@ -41,6 +57,38 @@ async function save(method) {
       Latest card {{ s.coverage.last }} · {{ absent.length }} missing portraits
       · {{ Object.keys(s.edits).length }} editorial records
     </p>
+    <Operations v-if="s.user.cloud" />
+    <details v-if="s.user.cloud">
+      <summary>Publish a round update</summary>
+      <form @submit.prevent="publish('PUT')">
+        <select v-model="selected" aria-label="Event" @change="report = ''">
+          <option v-for="f in fixtures" :value="f" :key="f.day">
+            {{ f.title }}
+          </option>
+        </select>
+        <a :href="selected.url" target="_blank" rel="noopener"
+          >Check official results ↗</a
+        >
+        <select v-model="report" required aria-label="Confirmed status">
+          <option value="">Confirmed status</option>
+          <template v-for="r in 5" :key="r"
+            ><option>Round {{ r }} started</option>
+            <option>Round {{ r }} complete</option></template
+          >
+          <option
+            v-for="fighter in selected.ids"
+            :key="fighter"
+            :value="'Winner ' + fighter"
+          >
+            Winner · {{ s.people[fighter]?.name }}
+          </option>
+          <option>Draw</option>
+          <option>No contest</option>
+        </select>
+        <button class="btn">Publish confirmed report</button
+        ><button type="button" @click="publish('DELETE')">Remove report</button>
+      </form>
+    </details>
     <div class="grouped">
       <button :class="{ btn: kind === 'photo' }" @click="kind = 'photo'">
         Portraits</button
@@ -94,6 +142,39 @@ async function save(method) {
         >{{ kind === "photo" ? "Commons file page" : "Official source" }}
         <input type="url" required v-model="source"
       /></label>
+      <details v-if="s.user.cloud">
+        <summary>Publish a round update</summary>
+        <form @submit.prevent="publish('PUT')">
+          <select v-model="selected" aria-label="Event" @change="report = ''">
+            <option v-for="f in fixtures" :value="f" :key="f.day">
+              {{ f.title }}
+            </option>
+          </select>
+          <a :href="selected.url" target="_blank" rel="noopener"
+            >Check official results ↗</a
+          >
+          <select v-model="report" required aria-label="Confirmed status">
+            <option value="">Confirmed status</option>
+            <template v-for="r in 5" :key="r"
+              ><option>Round {{ r }} started</option>
+              <option>Round {{ r }} complete</option></template
+            >
+            <option
+              v-for="fighter in selected.ids"
+              :key="fighter"
+              :value="'Winner ' + fighter"
+            >
+              Winner · {{ s.people[fighter]?.name }}
+            </option>
+            <option>Draw</option>
+            <option>No contest</option>
+          </select>
+          <button class="btn">Publish confirmed report</button
+          ><button type="button" @click="publish('DELETE')">
+            Remove report
+          </button>
+        </form>
+      </details>
       <div class="grouped">
         <button class="btn">Publish</button
         ><button v-if="s.edits[key]" type="button" @click="save('DELETE')">

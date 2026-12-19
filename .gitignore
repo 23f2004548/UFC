@@ -14,3 +14,6 @@ backend/instance/
 *.jks
 *.p12
 cloud-dist/
+*.sqlite
+*.sqlite-*
+roundbook-snapshot*.json

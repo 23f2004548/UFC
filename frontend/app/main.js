@@ -30,6 +30,16 @@ const router = createRouter({
       : false),
   routes: [
     {
+      path: "/lab",
+      name: "Fight lab",
+      component: () => import("./Insights.vue"),
+    },
+    {
+      path: "/privacy",
+      name: "Privacy",
+      component: () => import("./Privacy.vue"),
+    },
+    {
       path: "/titles",
       name: "Championships",
       component: () => import("./Titles.vue"),
@@ -76,10 +86,37 @@ const router = createRouter({
     },
   ],
 });
+const verification = import.meta.env.VITE_GOOGLE_VERIFICATION;
+if (verification) {
+  const tag = document.createElement("meta");
+  tag.name = "google-site-verification";
+  tag.content = verification;
+  document.head.appendChild(tag);
+}
+function metric(kind) {
+  if (
+    import.meta.env.VITE_CLOUD !== "1" ||
+    navigator.doNotTrack === "1" ||
+    navigator.globalPrivacyControl
+  )
+    return;
+  try {
+    if (localStorage.roundbookMetrics === "off") return;
+    fetch("/api/metric/" + kind, {
+      method: "PUT",
+      headers: { "X-Roundbook": "1" },
+    }).catch(() => {});
+  } catch {}
+}
+window.addEventListener("error", () => metric("error"));
+window.addEventListener("unhandledrejection", () => metric("error"));
+router.onError(() => metric("error"));
 router.afterEach((to) => {
+  metric("view");
   document.title = to.name + " · Roundbook UFC";
   document.querySelector("meta[name=description]").content =
-    "UFC results, athlete records, schedule and round statistics.";
+    to.name +
+    " · Explore UFC results, athlete records, schedule and round statistics on Roundbook.";
 });
 createApp(App)
   .component("Portrait", Portrait)

@@ -16,6 +16,7 @@ const links = {
   Fighters: "/history/fighters",
   Rankings: "/rankings",
   Compare: "/compare",
+  "Fight lab": "/lab",
   News: "/news",
 };
 </script>
@@ -77,7 +78,7 @@ const links = {
       href="https://github.com/23f2004548/UFC/tree/main/backend/archive"
       >Data source and license ↗</a
     >
-    <RouterLink to="/credits" class="more">Image credits</RouterLink>
+    <RouterLink to="/privacy" class="more">Privacy</RouterLink><RouterLink to="/credits" class="more">Image credits</RouterLink>
     <span v-if="s.coverage"
       >UFCStats records through {{ date(s.coverage.last) }} ·
       <a href="https://www.ufc.com/events">Official event updates ↗</a></span

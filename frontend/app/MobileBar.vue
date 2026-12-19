@@ -18,6 +18,7 @@ const tabs = [
   ["Ranks", "/rankings", ChartNoAxesColumn],
 ];
 const extras = [
+  ["Fight lab", "/lab"],
   ["Fight results", "/history/events"],
   ["Compare fighters", "/compare"],
   ["Championship history", "/titles"],

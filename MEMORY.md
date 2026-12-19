@@ -90,3 +90,21 @@ Published the hosted Vue archive with ChatGPT account recovery links, owner dash
 Added nine portrait mappings (613 total). Keep initials when unavailable. Checked 215 defense dates against the archive and added sources for 14 repeat wins. Independent verification of all title bouts and full licensed portrait coverage remain open.
 
 Passed 16 Python, 4 frontend and 3 hosted worker tests. Replaying UFC 335 restored 9,035 to 9,048 bouts. Confirmed public data revision matches release.txt. Verify the next scheduled run after a new card. Hosted artifact validated and deployment succeeded. APK v2/v3 signatures and offline Chromium tests passed. Physical Android device testing remains open.
+
+## 2026-12-20 — Phase 2 and 3 local build
+
+Built Fight Lab with scored historical leaders, standardized similarity, direct comparisons, a local statistical question matcher, four fighter examples across three camps, a free community pick league and historical logistic regression. Added alert categories and a manually sourced round desk. No automatic live feed. The historical model scored 678/1122 against 685 equivalent baseline points through 2026-12-12. Keep the weaker result visible. No future picks published.
+
+Added hosted view/error counters, privacy controls, rolling same-database snapshots, health and uptime checks, single-page sitemap and domain/verification configuration. See OPERATIONS.md. External domain, Search Console, independent backup storage and full license review remain open.
+
+Passed 17 Python, 7 Vue utility and 7 Worker tests. Chromium passed 360px and 1280px with stubbed session and no external network. Worker assets and Vue production builds checked locally. Publication requires confirmation for this release.
+
+## 2026-12-20 — Phase 3 reliability follow-up
+
+Added a seven-day hosted admin dashboard, UTC backup checks in the hourly workflow, a staging-only recovery command and license metadata tests. Fixed three Creative Commons HTTP links. All 83 records without a standalone license URL carry a Public domain label. Metadata checks do not verify rights.
+
+Passed 19 Python, 8 frontend and 8 Worker tests. Hosted Vue build and worker syntax passed. Chromium with stubbed APIs passed at 360 and 1280 pixels including a missing-backup warning. Recovery used synthetic data only. No production database changes, domain connection, Search Console verification, external backup destination, GitHub push or deployment in this follow-up.
+
+## 2026-12-20 — Phase 2 and 3 release candidate
+
+Approved public main and free hosted release. Built separately installable Android 1.2.0 with test signing and local favorites. APK signature schemes v2 and v3 verified. Rechecked 19 Python, 8 JS and 8 worker tests plus hosted Chromium smoke checks. Fixed a race in the Android browser test by waiting for the Saved state before restarting. Offline checks include Fight Lab and historical model results. No physical device check or migration of local favorites.

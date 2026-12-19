@@ -1,0 +1,219 @@
+{
+  "total": 1122,
+  "hits": 678,
+  "baseline": 685.0,
+  "brier": 0.2391,
+  "examples": [
+    {
+      "id": "85c24307662b6ee2",
+      "day": "2026-12-12",
+      "pick": "malcolm-wellmaker",
+      "actual": "john-yannis",
+      "confidence": 50.5
+    },
+    {
+      "id": "25bb8c9f2ed3db5a",
+      "day": "2026-12-12",
+      "pick": "king-green",
+      "actual": "jared-gordon",
+      "confidence": 53.0
+    },
+    {
+      "id": "01751a4065e30e97",
+      "day": "2026-12-12",
+      "pick": "brandon-moreno",
+      "actual": "brandon-moreno",
+      "confidence": 52.5
+    },
+    {
+      "id": "5a4802117b3f5fc3",
+      "day": "2026-12-12",
+      "pick": "alex-pereira",
+      "actual": "alex-pereira",
+      "confidence": 51.2
+    },
+    {
+      "id": "fc11508eb5ae83b0",
+      "day": "2026-12-12",
+      "pick": "charles-oliveira",
+      "actual": "diego-lopes",
+      "confidence": 50.4
+    },
+    {
+      "id": "6c09b1accf47db44",
+      "day": "2026-12-05",
+      "pick": "junyong-park",
+      "actual": "junyong-park",
+      "confidence": 51.2
+    },
+    {
+      "id": "c9ebf0a49e7c2d75",
+      "day": "2026-12-05",
+      "pick": "jafel-filho",
+      "actual": "jafel-filho",
+      "confidence": 53.2
+    },
+    {
+      "id": "35d00e4a77a19584",
+      "day": "2026-12-05",
+      "pick": "elves-brener",
+      "actual": "elves-brener",
+      "confidence": 52.0
+    },
+    {
+      "id": "c66e44b14d9e423e",
+      "day": "2026-12-05",
+      "pick": "luke-riley",
+      "actual": "luke-riley",
+      "confidence": 63.6
+    },
+    {
+      "id": "87d213d3fe0bfe05",
+      "day": "2026-12-05",
+      "pick": "roman-kopylov",
+      "actual": "roman-kopylov",
+      "confidence": 50.8
+    },
+    {
+      "id": "70a8f7eec6ea77ab",
+      "day": "2026-11-21",
+      "pick": "amir-albazi",
+      "actual": "amir-albazi",
+      "confidence": 50.2
+    },
+    {
+      "id": "351ea63e6b4b119a",
+      "day": "2026-11-21",
+      "pick": "shamil-gaziev",
+      "actual": "tallison-teixeira",
+      "confidence": 53.5
+    },
+    {
+      "id": "7ba7765e1a7cd03f",
+      "day": "2026-11-21",
+      "pick": "ikram-aliskerov",
+      "actual": "ikram-aliskerov",
+      "confidence": 61.3
+    },
+    {
+      "id": "c74522e1edb21972",
+      "day": "2026-11-21",
+      "pick": "asu-almabayev",
+      "actual": "kyoji-horiguchi",
+      "confidence": 52.4
+    },
+    {
+      "id": "739aaa5e3a1e5ed1",
+      "day": "2026-11-21",
+      "pick": "brian-ortega",
+      "actual": "dan-hooker",
+      "confidence": 54.8
+    },
+    {
+      "id": "07ea5460ba2f04c6",
+      "day": "2026-11-21",
+      "pick": "kevin-vallejos",
+      "actual": "kevin-vallejos",
+      "confidence": 56.9
+    },
+    {
+      "id": "7de3df8199eafe71",
+      "day": "2026-11-21",
+      "pick": "navajo-stirling",
+      "actual": "navajo-stirling",
+      "confidence": 56.7
+    },
+    {
+      "id": "f24ca8e51be2ba77",
+      "day": "2026-11-14",
+      "pick": "bia-mesquita",
+      "actual": "bia-mesquita",
+      "confidence": 64.8
+    },
+    {
+      "id": "9dbb5ad42f7801f9",
+      "day": "2026-11-14",
+      "pick": "melquizael-costa",
+      "actual": "melquizael-costa",
+      "confidence": 59.4
+    },
+    {
+      "id": "2a4b33c38e7b16b0",
+      "day": "2026-11-14",
+      "pick": "donte-johnson",
+      "actual": "cesar-almeida",
+      "confidence": 63.2
+    },
+    {
+      "id": "cb2fd3afd5031f0d",
+      "day": "2026-11-14",
+      "pick": "terrance-mckinney",
+      "actual": "terrance-mckinney",
+      "confidence": 51.4
+    },
+    {
+      "id": "f11b0e41c0c97900",
+      "day": "2026-11-14",
+      "pick": "chris-duncan",
+      "actual": "chris-duncan",
+      "confidence": 54.8
+    },
+    {
+      "id": "7c4d24762cdfdae5",
+      "day": "2026-11-14",
+      "pick": "charles-radtke",
+      "actual": "stephen-thompson",
+      "confidence": 56.9
+    },
+    {
+      "id": "b8e1d974531a3d86",
+      "day": "2026-11-14",
+      "pick": "yousri-belgaroui",
+      "actual": "caio-borralho",
+      "confidence": 55.2
+    },
+    {
+      "id": "32112fd0aaf7fba2",
+      "day": "2026-11-14",
+      "pick": "amanda-nunes",
+      "actual": "kayla-harrison",
+      "confidence": 53.4
+    },
+    {
+      "id": "30dbf1eceb2e1f8d",
+      "day": "2026-11-14",
+      "pick": "josh-hokit",
+      "actual": "ciryl-gane",
+      "confidence": 51.7
+    },
+    {
+      "id": "cd446b8759b30093",
+      "day": "2026-11-07",
+      "pick": "seokhyeon-ko",
+      "actual": "seokhyeon-ko",
+      "confidence": 62.2
+    },
+    {
+      "id": "1452e906a169875d",
+      "day": "2026-11-07",
+      "pick": "karine-silva",
+      "actual": "karine-silva",
+      "confidence": 55.3
+    },
+    {
+      "id": "1f9c3310eeb1fb93",
+      "day": "2026-11-07",
+      "pick": "elijah-smith",
+      "actual": "elijah-smith",
+      "confidence": 66.5
+    },
+    {
+      "id": "588347615984ec29",
+      "day": "2026-11-07",
+      "pick": "tatiana-suarez",
+      "actual": "tatiana-suarez",
+      "confidence": 62.1
+    }
+  ],
+  "through": "2026-12-12"
+}
