@@ -64,7 +64,7 @@ load();
           ><small>{{
             { W: "Win", L: "Loss", D: "Draw", NC: "No contest" }[b.outcomes[i]]
           }}</small
-          >{{ n }}</RouterLink
+          ><Portrait :id="b.ids[i]" :size="112" />{{ n }}</RouterLink
         >
       </h1>
       <b>{{ b.method }} · R{{ b.round }} · {{ b.time }}</b>
@@ -90,8 +90,9 @@ load();
         </button>
       </div>
       <div class="duel">
-        <strong>{{ b.names[0] }}</strong
-        ><small>Landed / attempted</small><strong>{{ b.names[1] }}</strong>
+        <strong><Portrait :id="b.ids[0]" :size="32" />{{ b.names[0] }}</strong
+        ><small>Landed / attempted</small
+        ><strong><Portrait :id="b.ids[1]" :size="32" />{{ b.names[1] }}</strong>
       </div>
       <div v-for="(label, k) in labels" :key="k" class="duel">
         <div>

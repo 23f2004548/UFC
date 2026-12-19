@@ -4,6 +4,13 @@ import { date } from "./fighter";
 import { useRoute } from "vue-router";
 import { ArrowUpRight } from "@lucide/vue";
 const route = useRoute();
+const matchups = [
+  ["yair-rodriguez", "steve-garcia"],
+  ["sean-brady", "gabriel-bonfim"],
+  ["joshua-van", "manel-kape"],
+  ["quillan-salkilld", "benoit-saint-denis"],
+  ["joe-pyfer", "bo-nickal"],
+];
 </script>
 <template>
   <section v-if="route.name === 'News'">
@@ -32,13 +39,22 @@ const route = useRoute();
     </p>
     <div class="panel">
       <div
-        class="fixture"
-        v-for="[day, title, venue, city] in schedule"
+        class="fixture fixture-poster"
+        v-for="([day, title, venue, city], index) in schedule"
         :key="day"
       >
         <b>{{ date(day) }}</b>
         <div>
-          <h3>{{ title }}</h3>
+          <h3>
+            <template v-for="(id, i) in matchups[index]" :key="id"
+              ><em v-if="i">vs</em
+              ><RouterLink :to="'/history/fighters/' + id"
+                ><Portrait :id="id" :size="48" />{{
+                  title.split(" vs ")[i]
+                }}</RouterLink
+              ></template
+            >
+          </h3>
           <small>{{ venue }} · {{ city }}</small>
         </div>
         <RouterLink

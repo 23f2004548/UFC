@@ -984,3 +984,282 @@ body {
     max-width: 100%;
   }
 }
+
+/* Artwork stays decorative. Each banner's title and result are HTML. */
+.bill,
+.event-title,
+.archive .cards .poster,
+.fixture.fixture-poster,
+.scoreboard {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 9, 14, 0.94),
+      rgba(9, 12, 17, 0.55) 54%,
+      rgba(6, 9, 14, 0.08)
+    ),
+    url("/arena.webp") center / cover;
+  color: white;
+}
+.bill h1 {
+  font-size: clamp(46px, 4.7vw, 69px);
+  line-height: 1.32;
+}
+.bill .pfp,
+.scoreboard .pfp,
+.fixture-poster .pfp {
+  box-shadow: 0 0 0 2px #ffffffbf;
+}
+.bill .pfp {
+  --gap: 16px;
+  vertical-align: middle;
+  transform: translateY(-4%);
+}
+.matchnames {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.matchnames > span,
+.pair a,
+.bio-title h1,
+.fixture-poster h3 a,
+.cardline > strong {
+  display: inline-flex;
+  align-items: center;
+}
+.matchnames + small {
+  margin-top: 8px;
+}
+.ticker a {
+  width: 225px;
+}
+.ticker a div {
+  align-items: center;
+  margin-top: 4px;
+}
+.ticker a b {
+  display: flex;
+  align-items: center;
+  --gap: 6px;
+}
+.rank-no {
+  display: inline-block;
+  width: 31px;
+  color: #656970;
+}
+.bio-title h1 {
+  --gap: 22px;
+}
+.bio-title .pfp {
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 5px #d1d3d6;
+}
+.event-title {
+  min-height: 240px;
+  display: block;
+  margin-top: 18px;
+  padding: 36px;
+  border-radius: 12px;
+  align-content: end;
+  border-left: 6px solid #e44a2d;
+}
+.event-title h1 {
+  max-width: 80%;
+  font-size: clamp(38px, 5vw, 70px);
+}
+.event-title p,
+.fixture-poster small,
+.archive .cards .poster small {
+  color: #f3f4f5;
+  margin-bottom: 0;
+}
+.archive .panel.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  border: 0;
+  gap: 15px;
+  background: none;
+}
+.archive .cards .entry.poster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px 14px;
+  min-height: 182px;
+  padding: 22px;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 -4px #c6341f;
+}
+.archive .cards .entry.poster:hover {
+  box-shadow: inset 0 -6px #ff7359;
+}
+.archive .cards .poster .entry-title {
+  width: 100%;
+  align-self: start;
+}
+.archive .cards .poster strong {
+  font: 700 28px/1.05 var(--display);
+  display: block;
+  text-transform: uppercase;
+  max-width: 83%;
+  margin-bottom: 8px;
+}
+.archive .cards .poster .numbers {
+  margin: 0;
+  font-size: 0.87rem;
+}
+.archive .cards .pager {
+  grid-column: 1/-1;
+}
+.fixture.fixture-poster {
+  border-radius: 9px;
+  margin: 12px 0;
+  padding: 28px 22px;
+  gap: 20px;
+}
+.fixture-poster h3 {
+  justify-content: flex-start;
+  font-size: 31px;
+  gap: 16px;
+}
+.fixture-poster em {
+  color: #ff8065;
+}
+.fixture-poster a,
+.fixture-poster .more {
+  color: white;
+}
+.fixture-poster a:hover {
+  color: #ffc6b8;
+}
+.scoreboard {
+  background-image:
+    linear-gradient(100deg, #180e12da, #101726bb), url("/arena.webp");
+}
+.scoreboard .pfp,
+.compare-name .pfp {
+  display: flex;
+  margin: 12px auto;
+}
+.scoreboard h1 a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.duel .pfp {
+  display: flex;
+  margin: 5px auto;
+}
+@media (max-width: 760px) {
+  .archive .panel.cards {
+    grid-template-columns: 1fr;
+  }
+  .bio-title h1 {
+    font-size: clamp(30px, 8vw, 44px);
+    --diameter: 75px;
+    --gap: 14px;
+  }
+  .event-title {
+    min-height: 185px;
+    padding: 20px;
+  }
+  .event-title h1 {
+    max-width: 100%;
+  }
+  .fixture.fixture-poster {
+    padding: 20px;
+    display: block;
+  }
+  .fixture-poster h3 {
+    margin: 14px 0;
+    font-size: 24px;
+    gap: 9px;
+    --diameter: 34px;
+    --gap: 6px;
+  }
+  .fixture-poster .more {
+    margin-top: 14px;
+  }
+  .scoreboard h1 .pfp {
+    --diameter: 68px;
+  }
+  .compare-name .pfp {
+    --diameter: 58px;
+  }
+  .bill h1 {
+    font-size: clamp(28px, 7.4vw, 45px);
+    line-height: 1.55;
+    --gap: 7px;
+  }
+  .bill h1 .pfp {
+    --diameter: 36px;
+    --gap: 8px;
+  }
+  .archive .entry > .pfp {
+    --diameter: 34px;
+    --gap: 0px;
+  }
+  .matchnames {
+    display: grid;
+    gap: 3px;
+    font-size: 0.86rem;
+  }
+  .matchnames .pfp {
+    --diameter: 28px;
+    --gap: 6px;
+  }
+  .matchnames em {
+    margin-left: 7px;
+  }
+  .archive .pair {
+    font-size: 0.96rem;
+  }
+  .archive .pair a .pfp {
+    --diameter: 30px;
+  }
+  .archive .pair a .badge {
+    margin-left: 5px;
+  }
+}
+
+.poster-pair,
+.feature-link,
+.feature-link > span {
+  display: flex;
+  align-items: center;
+}
+.poster-pair {
+  --gap: 0;
+  gap: 5px;
+}
+.poster-pair .pfp,
+.feature-link .pfp {
+  box-shadow: 0 0 0 2px #fffe;
+}
+.archive .cards .entry.poster {
+  row-gap: 20px;
+  align-items: center;
+}
+.feature-link {
+  margin-top: 20px;
+  gap: 18px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.feature-link:hover {
+  color: #ffcab2;
+}
+@media (max-width: 600px) {
+  .feature-link {
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .feature-link svg {
+    display: none;
+  }
+}

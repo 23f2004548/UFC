@@ -74,3 +74,31 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(
             len(self.c.get("/api/history/events?page=2").json["items"]), 20
         )
+
+    def test_portraits_and_event_pairings(self):
+        import json
+        from pathlib import Path
+
+        frontend = Path(__file__).resolve().parents[1] / "frontend"
+        photos = json.loads((frontend / "app/portraits.json").read_text())
+        self.assertTrue(set(photos).issubset(archive()["fighters"]))
+        for photo in photos.values():
+            self.assertTrue(photo["artist"] and photo["page"] and photo["license"])
+            if "sheet" in photo:
+                self.assertTrue(
+                    (frontend / "public/portraits" / f'{photo["sheet"]}.webp').is_file()
+                )
+                self.assertIn(photo["slot"], range(64))
+            else:
+                self.assertTrue(
+                    photo["url"].startswith(
+                        (
+                            "https://thumb.wikimedia.org/",
+                            "https://upload.wikimedia.org/",
+                        )
+                    )
+                )
+        for e in self.c.get("/api/history/events").json["items"]:
+            self.assertEqual(
+                e["pairing"], archive()["events"][e["id"]]["fights"][0]["ids"]
+            )

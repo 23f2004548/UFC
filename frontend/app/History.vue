@@ -144,20 +144,31 @@ watch(() => route.fullPath, load, { immediate: true });
             : "Most recent first"
         }}
       </p>
-      <div class="panel">
+      <div class="panel" :class="{ cards: !fighters }">
         <RouterLink
           v-for="r in result.items"
           :key="r.id"
           :to="path(kind, r.id)"
           class="entry"
+          :class="{ poster: !fighters }"
         >
-          <div>
+          <Portrait v-if="fighters" :id="r.id" :size="52" />
+          <div class="entry-title">
             <strong>{{ r.name }}</strong><small>{{
               fighters
                 ? "Last bout · " + date(r.day)
                 : date(r.day) + " · " + r.location
             }}</small>
           </div>
+          <span v-if="r.pairing" class="poster-pair">
+            <Portrait
+              v-for="id in r.pairing"
+              :key="id"
+              :id="id"
+              :size="40"
+              :title="s.people[id]?.name"
+            />
+          </span>
           <div class="numbers">
             <b>{{ fighters ? score(r) : r.count + " bouts" }}</b><small
               v-if="fighters"
@@ -182,8 +193,21 @@ watch(() => route.fullPath, load, { immediate: true });
       <RouterLink :to="'/history/' + kind" class="more"
         >← All {{ kind }}</RouterLink
       >
-      <div class="heading">
-        <h1>{{ item.name }}</h1>
+      <div class="heading" :class="fighters ? 'bio-title' : 'event-title'">
+        <h1>
+          <Portrait v-if="fighters" :id="item.id" :size="110" />{{ item.name }}
+        </h1>
+        <p v-if="!fighters">{{ date(item.day) }} · {{ item.location }}</p>
+        <RouterLink
+          class="feature-link"
+          v-if="!fighters && item.fights.length"
+          :to="'/fight/' + item.fights[0].id"
+        >
+          <span v-for="(id, i) in item.fights[0].ids" :key="id"
+            ><Portrait :id="id" :size="44" />{{ item.fights[0].names[i] }}</span
+          >
+          <ArrowRight :size="16" />
+        </RouterLink>
         <div class="flex gap-2 flex-wrap" v-if="fighters">
           <button
             class="btn dark"
@@ -296,7 +320,7 @@ watch(() => route.fullPath, load, { immediate: true });
           </div>
         </section>
       </template>
-      <p v-else>{{ date(item.day) }} · {{ item.location }}</p>
+
       <h2>{{ fighters ? "Fight history" : "Event results" }}</h2>
       <div class="panel">
         <article v-for="b in item.fights" :key="b.id" class="entry">
@@ -312,16 +336,18 @@ watch(() => route.fullPath, load, { immediate: true });
                 <span class="badge" :class="b.outcomes[b.side]">{{
                   b.outcomes[b.side]
                 }}</span>
-                <RouterLink :to="path('fighters', b.ids[1 - b.side])">{{
-                  b.names[1 - b.side]
-                }}</RouterLink>
+                <RouterLink :to="path('fighters', b.ids[1 - b.side])"
+                  ><Portrait :id="b.ids[1 - b.side]" />{{
+                    b.names[1 - b.side]
+                  }}</RouterLink
+                >
               </div>
             </template>
             <div class="pair" v-else>
               <template v-for="(name, i) in b.names" :key="b.ids[i]">
                 <em v-if="i">vs</em>
                 <RouterLink :to="path('fighters', b.ids[i])"
-                  >{{ name }}
+                  ><Portrait :id="b.ids[i]" />{{ name }}
                   <span class="badge" :class="b.outcomes[i]">{{
                     b.outcomes[i]
                   }}</span></RouterLink

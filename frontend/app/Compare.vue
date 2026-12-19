@@ -74,15 +74,18 @@ watch(
   <section v-else-if="pair.length" class="panel mt-5">
     <div class="duel">
       <RouterLink :to="'/history/fighters/' + ids[0]"
-        ><strong>{{ pair[0].name }}</strong></RouterLink
+        ><strong class="compare-name"
+          ><Portrait :id="pair[0].id" :size="78" />{{ pair[0].name }}</strong
+        ></RouterLink
       ><span>UFC only</span
       ><RouterLink :to="'/history/fighters/' + ids[1]"
-        ><strong>{{ pair[1].name }}</strong></RouterLink
+        ><strong class="compare-name"
+          ><Portrait :id="pair[1].id" :size="78" />{{ pair[1].name }}</strong
+        ></RouterLink
       >
     </div>
     <div class="duel">
-      <b>{{ score(pair[0]) }}</b
-      >Record<b>{{ score(pair[1]) }}</b>
+      <b>{{ score(pair[0]) }}</b>Record<b>{{ score(pair[1]) }}</b>
     </div>
     <div
       class="duel"
@@ -94,8 +97,7 @@ watch(
       }"
       :key="k"
     >
-      <b>{{ pair[0][k] }}</b
-      >{{ l }}<b>{{ pair[1][k] }}</b>
+      <b>{{ pair[0][k] }}</b>{{ l }}<b>{{ pair[1][k] }}</b>
     </div>
     <div
       class="duel"

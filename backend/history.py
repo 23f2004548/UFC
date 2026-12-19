@@ -167,6 +167,8 @@ def lookup(kind, slug=None):
         ):
             continue
         summary = {k: v for k, v in entry.items() if k != "fights"}
+        if kind == "events" and entry["fights"]:
+            summary["pairing"] = entry["fights"][0]["ids"]
         matches.append(dict(summary, count=len(entry["fights"])))
     return jsonify(
         **meta,

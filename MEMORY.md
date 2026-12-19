@@ -56,3 +56,9 @@ The latest request supersedes the fictional season. The user approved public Git
 - Added source-verified UFCStats tables from the pinned revision. 9,025 bouts have complete paired stats out of 9,048 results. 2,767 athlete entries have matched measurements. Missing values remain unreported. Source naming and eligibility limitations still apply.
 - Verified eight Python tests and four JavaScript tests, Vite build and Chromium desktop/mobile flows. SQLite upgrade on a copy removed the previous 102 fictional bouts and retained a test account. PostgreSQL upgraded from the previous schema and passed the migration check. Production hosting has not been tested.
 - Next: licensed live data, scheduled editorial refreshes and additional identity reconciliation remain open. No live coverage, video hosting or automatic rankings refresh is enabled.
+
+## 2026-12-19 · Portraits and event banners
+
+User approved public publication to 23f2004548/UFC. Added circular portraits keyed by fighter ID, event pairings, a shared generated arena backdrop and searchable photo attribution. 546 of 2,794 entries have a Commons match based on MMA article and image metadata. 77 thumbnails are bundled in two WebP sheets. 469 depend on external availability. The other 2,248 show initials. Remote links were sampled, not verified individually. Bulk retrieval stopped after rate limiting. No official UFC photo package was copied.
+
+Verified 9 Python and 4 frontend tests, production build, desktop and mobile Chromium checks including loaded local sheets, event cards, fallback behavior with Wikimedia blocked and the credits search. Next work requires additional licensed portraits and identity review. The README describes local overrides.

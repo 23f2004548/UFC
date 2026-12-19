@@ -12,26 +12,21 @@ const winnerIndex = fight.outcomes.indexOf("W");
   <div class="sports">
     <div>
       <section class="bill">
-        <svg viewBox="0 0 420 420" aria-hidden="true">
-          <g transform="translate(210 210) rotate(22.5)">
-            <polygon
-              v-for="i in 27"
-              :key="i"
-              points="0,-190 134,-134 190,0 134,134 0,190 -134,134 -190,0 -134,-134"
-              :transform="
-                'scale(' + (0.32 + i * 0.038) + ') rotate(' + i * 1.3 + ')'
-              "
-            />
-          </g>
-        </svg>
         <div class="relative">
           <div class="kicker">
             <span class="tag">Final</span>{{ latest.name.split(":")[0] }} ·
             {{ date(latest.day) }}
           </div>
           <h1>
-            {{ winner(fight) }}<br /><template v-if="winnerIndex >= 0"
-              ><em>def.</em> {{ fight.names[1 - winnerIndex] }}</template
+            <Portrait
+              v-if="winnerIndex >= 0"
+              :id="fight.ids[winnerIndex]"
+              :size="66"
+            />{{ winner(fight) }}<br /><template v-if="winnerIndex >= 0"
+              ><em>def.</em>
+              <Portrait :id="fight.ids[1 - winnerIndex]" :size="56" />{{
+                fight.names[1 - winnerIndex]
+              }}</template
             >
           </h1>
           <p>
@@ -60,12 +55,16 @@ const winnerIndex = fight.outcomes.indexOf("W");
           :to="'/fight/' + b.id"
         >
           <div>
-            <strong>{{ b.names[0] }} <em>vs</em> {{ b.names[1] }}</strong
+            <strong class="matchnames"
+              ><span><Portrait :id="b.ids[0]" />{{ b.names[0] }}</span>
+              <em>vs</em>
+              <span><Portrait :id="b.ids[1]" />{{ b.names[1] }}</span></strong
             ><small>{{ b.division }}</small>
           </div>
           <div>
-            <b>{{ winner(b) }}</b
-            ><small>{{ b.method }} · R{{ b.round }} {{ b.time }}</small>
+            <b>{{ winner(b) }}</b><small
+              >{{ b.method }} · R{{ b.round }} {{ b.time }}</small
+            >
           </div>
         </RouterLink>
       </section>
@@ -117,7 +116,10 @@ const winnerIndex = fight.outcomes.indexOf("W");
           :key="id"
           class="cardline"
           :to="'/history/fighters/' + id"
-          ><strong>{{ i + 1 }}. {{ s.people[id]?.name }}</strong
+          ><strong
+            >{{ i + 1 }}. <Portrait :id="id" :size="32" />{{
+              s.people[id]?.name
+            }}</strong
           >{{ score(s.people[id]) }}</RouterLink
         >
         <RouterLink class="more" to="/rankings">Full top 15 →</RouterLink>

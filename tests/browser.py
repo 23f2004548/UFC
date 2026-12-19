@@ -18,7 +18,23 @@ with sync_playwright() as pw:
         assert "demo" not in p.locator("body").inner_text().lower()
         print("OK", path, flush=True)
 
+    # Exercise offline photo fallback without using Commons during testing.
+    p.route("https://*.wikimedia.org/**", lambda r: r.abort())
     visit("/", ".bill")
+    p.wait_for_function(
+        """() => [...document.querySelectorAll('.bill img.sheet')].length===2 &&
+      [...document.querySelectorAll('.bill img.sheet')].every(i=>i.naturalWidth===1152)"""
+    )
+    assert (
+        p.locator(".bill .pfp").first.evaluate("e=>getComputedStyle(e).borderRadius")
+        == "50%"
+    )
+    assert p.locator(".bill").evaluate(
+        "e=>getComputedStyle(e).backgroundImage.includes('arena.webp')"
+    )
+    p.evaluate(
+        "Promise.all([...document.querySelectorAll('.bill img')].map(i=>i.decode()))"
+    )
     if os.getenv("SCREEN"):
         p.evaluate("document.fonts.ready")
         p.screenshot(path=os.environ["SCREEN"])
@@ -64,5 +80,15 @@ with sync_playwright() as pw:
         ("/account", ".cardline"),
     ]:
         visit(path, sel)
+    visit("/credits", ".story")
+    p.get_by_label("Find a fighter").fill("Conor McGregor")
+    assert p.locator(".story").count() == 1
+    visit("/history/events", ".poster")
+    assert p.locator(".poster").count() == 20
+    assert p.locator(".poster .pfp").count() == 40
+    p.locator(".poster").first.click()
+    p.locator(".event-title").wait_for()
+    assert p.locator(".event-title .pfp").count() == 2
+    assert p.locator("article").first.locator(".pfp").count() == 2
     assert not errors, errors
     b.close()

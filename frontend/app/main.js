@@ -1,3 +1,4 @@
+import Portrait from "./Portrait.vue";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";
@@ -20,6 +21,11 @@ const router = createRouter({
       ? { top: 0 }
       : false),
   routes: [
+    {
+      path: "/credits",
+      name: "Image credits",
+      component: () => import("./Credits.vue"),
+    },
     { path: "/", name: "Home", component: Home },
     {
       path: "/history/:kind(fighters|events)/:slug?",
@@ -52,4 +58,8 @@ router.afterEach((to) => {
   document.querySelector("meta[name=description]").content =
     "UFC results, athlete records, schedule and round statistics.";
 });
-createApp(App).use(createPinia()).use(router).mount("#app");
+createApp(App)
+  .component("Portrait", Portrait)
+  .use(createPinia())
+  .use(router)
+  .mount("#app");

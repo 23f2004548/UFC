@@ -47,7 +47,7 @@ const links = {
       >
         <small>{{ date(e.day) }} · FINAL</small>
         <div v-for="(n, i) in e.fights[0].names" :key="n">
-          <b>{{ n }}</b
+          <b><Portrait :id="e.fights[0].ids[i]" :size="23" />{{ n }}</b
           ><span :class="e.fights[0].outcomes[i]">{{
             e.fights[0].outcomes[i]
           }}</span>
@@ -68,7 +68,8 @@ const links = {
     <RouterView v-else :key="route.path" />
   </main>
   <footer class="wrap flex justify-between gap-4 flex-wrap">
-    <span>Roundbook · Independent of UFC and ESPN</span>
+    <span>Roundbook · Independent of UFC and ESPN</span
+    ><RouterLink to="/credits" class="more">Image credits</RouterLink>
     <span v-if="s.coverage"
       >UFCStats records through {{ date(s.coverage.last) }} ·
       <a href="https://www.ufc.com/events">Official event updates ↗</a></span

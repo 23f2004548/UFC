@@ -109,7 +109,10 @@ async function choose(t) {
       :key="r.id"
       :to="'/history/fighters/' + r.id"
       class="cardline"
-      ><strong>{{ r.rank }}. {{ r.name }}</strong>
+      ><strong
+        ><span class="rank-no">{{ r.rank }}</span
+        ><Portrait :id="r.id" :size="44" />{{ r.name }}</strong
+      >
       <b>{{ leaders ? r[metric] : score(r) }}</b></RouterLink
     >
     <p v-if="!list.length">

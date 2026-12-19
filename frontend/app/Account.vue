@@ -31,7 +31,7 @@ async function submit() {
     <div class="panel">
       <div class="cardline" v-for="id in s.user.favorites" :key="id">
         <RouterLink :to="'/history/fighters/' + id"
-          ><b>{{ s.people[id]?.name }}</b
+          ><Portrait :id="id" :size="48" /><b>{{ s.people[id]?.name }}</b
           ><small v-if="s.people[id]">{{
             score(s.people[id])
           }}</small></RouterLink

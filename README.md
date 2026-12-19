@@ -39,3 +39,11 @@ Open the address printed by Vite, typically [localhost:5173](http://localhost:51
 Run `.\.venv\Scripts\python.exe -m unittest -v` in backend. Run `npm test` and `npm run build` in frontend. For browser checks use a disposable database. With both servers running, install Playwright in the test environment, run `python -m playwright install chromium`, set `$env:APP_URL = "http://localhost:5173"` and run `python tests/browser.py` from the project root. The test creates an account.
 
 [Learning walkthrough](LEARN.md) · [Data provenance](backend/archive/README.md) · [Operations](OPERATIONS.md) · [Progress](MEMORY.md)
+
+## Portraits and event art
+
+The circular image before each name is keyed by the archive fighter ID. The [photo manifest](frontend/app/portraits.json) maps 546 entries to Wikimedia Commons photos, including 77 bundled thumbnails and 469 remote images. Matches use article names and MMA descriptions, so a photo may need correction. The other 2,248 entries show initials. Initials also remain visible if a remote image fails. External thumbnails load directly from Wikimedia when needed.
+
+Visit /credits for searchable photographer credits, file pages and licensing. Images retain the licenses specified per file, including attribution and share-alike terms where applicable. Display crops and resized thumbnails are identified there. The original generated arena illustration is shared across event banners and does not represent a particular venue or official poster.
+
+To add a photo you have permission to use, place it at frontend/app/headshots/FIGHTER-ID.webp and restart Vite. Use a square portrait, with the filename matching the fighter's URL slug. Add any required credit and license to the credits page before publishing. Local overrides take precedence over the supplied portrait.
