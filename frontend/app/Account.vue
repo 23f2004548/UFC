@@ -1,4 +1,5 @@
 <script setup>
+import Alerts from "./Alerts.vue";
 import { ref } from "vue";
 import { useSeason } from "./store";
 import { score } from "./fighter";
@@ -23,10 +24,12 @@ async function submit() {
   <template v-if="s.user">
     <div class="heading">
       <h1>{{ s.user.username }}</h1>
-      <button class="btn dark" @click="s.change('auth/logout')">
+      <small v-if="s.user.local">Saved in this browser only</small
+      ><button v-else class="btn dark" @click="s.change('auth/logout')">
         Sign out
       </button>
     </div>
+    <Alerts :key="s.user.username" />
     <h2>Saved fighters</h2>
     <div class="panel">
       <div class="cardline" v-for="id in s.user.favorites" :key="id">

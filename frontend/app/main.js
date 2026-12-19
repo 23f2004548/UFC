@@ -1,7 +1,11 @@
 import Portrait from "./Portrait.vue";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
-import { createRouter, createWebHistory } from "vue-router";
+import {
+  createRouter,
+  createWebHistory,
+  createWebHashHistory,
+} from "vue-router";
 import "@fontsource-variable/inter";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
@@ -14,7 +18,10 @@ import Compare from "./Compare.vue";
 import Schedule from "./Schedule.vue";
 import Account from "./Account.vue";
 const router = createRouter({
-  history: createWebHistory(),
+  history:
+    import.meta.env.VITE_PUBLIC_ARCHIVE === "1"
+      ? createWebHashHistory()
+      : createWebHistory(),
   scrollBehavior: (to, from, saved) =>
     saved ||
     (to.path !== from.path || to.query.page !== from.query.page

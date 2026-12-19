@@ -42,3 +42,29 @@ export const stories = [
     "Schedule",
   ],
 ];
+
+export const matchups = [
+  ["yair-rodriguez", "steve-garcia"],
+  ["sean-brady", "gabriel-bonfim"],
+  ["joshua-van", "manel-kape"],
+  ["quillan-salkilld", "benoit-saint-denis"],
+  ["joe-pyfer", "bo-nickal"],
+];
+
+export const fixtures = schedule.map(([day, title, venue, city], i) => ({
+  day,
+  title,
+  venue,
+  city,
+  ids: matchups[i],
+  start: Date.parse(day + "T20:00:00-05:00"),
+  url:
+    "https://www.ufc.com/event/" +
+    [
+      "ufc-fight-night-january-16-2027",
+      "ufc-fight-night-january-23-2027",
+      "ufc-336",
+      "ufc-fight-night-february-06-2027",
+      "ufc-fight-night-february-13-2027",
+    ][i],
+}));

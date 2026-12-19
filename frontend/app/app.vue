@@ -68,8 +68,13 @@ const links = {
     <RouterView v-else :key="route.path" />
   </main>
   <footer class="wrap flex justify-between gap-4 flex-wrap">
-    <span>Roundbook · Independent of UFC and ESPN</span
-    ><RouterLink to="/credits" class="more">Image credits</RouterLink>
+    <span>Roundbook · Independent of UFC and ESPN</span>
+    <a
+      class="more"
+      href="https://github.com/23f2004548/UFC/tree/main/backend/archive"
+      >Data source and license ↗</a
+    >
+    <RouterLink to="/credits" class="more">Image credits</RouterLink>
     <span v-if="s.coverage"
       >UFCStats records through {{ date(s.coverage.last) }} ·
       <a href="https://www.ufc.com/events">Official event updates ↗</a></span

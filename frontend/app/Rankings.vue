@@ -22,13 +22,22 @@ const labels = {
 const leaders = computed(() => section.value === "Record book");
 const system = ref("media");
 const selected = ref("Men's Pound-for-Pound");
-const snapshot = computed(() => rankings[system.value]);
+const edition = ref("");
+const past = computed(() =>
+  (rankings.history || []).filter((h) => h.system === system.value),
+);
+const snapshot = computed(
+  () =>
+    past.value.find((h) => h.updated === edition.value) ||
+    rankings[system.value],
+);
 const choices = computed(() =>
   Object.keys(snapshot.value.lists).filter(
     (title) => title.startsWith("Women's") === (section.value === "Women"),
   ),
 );
 function resetList() {
+  edition.value = "";
   if (!choices.value.includes(selected.value))
     selected.value = choices.value[0];
   query.value = "";
@@ -89,6 +98,12 @@ async function choose(t) {
         >Ranking system<select v-model="system" @change="resetList">
           <option value="media">UFC Media</option>
           <option value="meta">UFC Meta</option>
+        </select></label
+      >
+      <label v-if="past.length"
+        >Edition<select v-model="edition">
+          <option value="">Latest</option>
+          <option v-for="h in past" :key="h.updated">{{ h.updated }}</option>
         </select></label
       >
       <label

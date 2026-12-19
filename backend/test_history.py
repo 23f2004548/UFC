@@ -11,16 +11,12 @@ class ArchiveTests(unittest.TestCase):
 
     def test_integrity(self):
         data = archive()
-        self.assertEqual(
-            data["coverage"],
-            dict(
-                first="1993-11-12",
-                last="2026-12-12",
-                bouts=9048,
-                events=801,
-                fighters=2794,
-            ),
-        )
+        coverage = data["coverage"]
+        self.assertEqual(coverage["first"], "1993-11-12")
+        self.assertGreaterEqual(coverage["last"], "2026-12-12")
+        for field, minimum in (("bouts", 9048), ("events", 801), ("fighters", 2794)):
+            self.assertEqual(coverage[field], len(data[field]))
+            self.assertGreaterEqual(coverage[field], minimum)
         ids = set()
         for event in data["events"].values():
             self.assertTrue(event["fights"])
@@ -31,7 +27,7 @@ class ArchiveTests(unittest.TestCase):
                 self.assertIn(
                     bout["outcomes"], [("W", "L"), ("L", "W"), ("D", "D"), ("NC", "NC")]
                 )
-        self.assertEqual(len(ids), 9048)
+        self.assertEqual(len(ids), data["coverage"]["bouts"])
         self.assertEqual(
             sum(len(f["fights"]) for f in data["fighters"].values()), 2 * len(ids)
         )

@@ -68,3 +68,11 @@ Verified 9 Python and 4 frontend tests, production build, desktop and mobile Chr
 Checked UFC.com/rankings. Media (Dec 15) has 11 divisions plus men's and women's P4P. Meta (Dec 12) has 11 divisions. All 382 placements matched archive IDs. Home and Rankings share frontend/app/rankings.json. Run backend/refresh_rankings.py as documented in README for manual refresh. Review source changes before publishing.
 
 Passed 9 backend tests, 4 frontend tests, production build, identical repeat import from saved HTML, Chromium checks of 24 lists, search rank preservation and mobile layout. Public push approved. Next step is to refresh and verify the snapshot after the next UFC rankings release.
+
+## 2026-12-19 — Roadmap 1–8 and public edition
+
+Approved public GitHub push and free publication using public data. Static Vue edition published at https://roundbook-ufc.ornatesesame512.chatgpt.site with Flask-exported public records. Railway trial expired. No paid resources created. Static favorites and notification read state use browser storage. Flask accounts remain in the full server edition. Container setup added but Docker unavailable here.
+
+Implemented archive update validation and scheduled workflow, permitted local rankings import with history, per-bout trends, radar chart, countdowns and saved-fighter notifications. Added banner styling and the missing Saint Denis Commons reference. 547 portraits mapped, 2,247 initials. No verified public in-app live feed. Links open official coverage and recorded stats remain labeled final.
+
+Passed 12 backend tests, 4 frontend tests, production and static builds, desktop/mobile Chromium checks and a same-snapshot staged import. Static preview showed the homepage, chart and countdowns. Next verify first upstream workflow run, republish static data after changes, review portrait identities and source licensed live stats. No rankings scraping.

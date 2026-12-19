@@ -1,4 +1,5 @@
 <script setup>
+import Radar from "./Radar.vue";
 import { ref, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api, score, rates } from "./fighter";
@@ -87,6 +88,7 @@ watch(
     <div class="duel">
       <b>{{ score(pair[0]) }}</b>Record<b>{{ score(pair[1]) }}</b>
     </div>
+    <Radar :pair="pair" :key="ids.join()" />
     <div
       class="duel"
       v-for="(l, k) in {

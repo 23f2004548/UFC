@@ -3,7 +3,7 @@ import rankings from "./rankings.json";
 const topMen = rankings.media.lists["Men's Pound-for-Pound"].slice(0, 5);
 import { useSeason } from "./store";
 import { date, score, winner } from "./fighter";
-import { schedule, stories } from "./editorial";
+import { fixtures, stories } from "./editorial";
 import { ArrowRight } from "@lucide/vue";
 const s = useSeason(),
   latest = s.events[0],
@@ -102,7 +102,9 @@ const winnerIndex = fight.outcomes.indexOf("W");
         <h2>On deck</h2>
         <RouterLink
           class="story"
-          v-for="[day, title, , city] in schedule.slice(0, 3)"
+          v-for="{ day, title, city } in fixtures
+            .filter((f) => f.start > Date.now())
+            .slice(0, 3)"
           :key="day"
           to="/schedule"
           ><small>{{ date(day) }} · {{ city }}</small

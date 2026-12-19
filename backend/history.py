@@ -1,3 +1,4 @@
+import json
 """Independent, read-only UFC results archive. No demo DB or account required."""
 
 import csv
@@ -193,6 +194,7 @@ def overview():
     return jsonify(
         coverage=data["coverage"],
         measured=len(data["rounds"]),
+        revision=json.loads((ROOT / "revision.json").read_text()),
         events=cards[:6],
         roster=[
             dict(

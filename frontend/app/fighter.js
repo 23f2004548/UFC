@@ -1,4 +1,6 @@
 export async function api(path, method = "GET", data, csrf) {
+  if (import.meta.env.VITE_PUBLIC_ARCHIVE === "1")
+    return (await import("./publicArchive")).publicArchive(path, method);
   const response = await fetch("/api/" + path, {
     method,
     headers: csrf

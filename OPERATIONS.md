@@ -19,4 +19,4 @@ GET /api/history/overview returns the latest archived event cards and roster. GE
 
 GET /api/session returns the signed-in user and CSRF token. Send that token in X-CSRFToken with the same cookie when writing. POST /api/auth/register, /api/auth/login and /api/auth/logout manage the session. PUT and DELETE /api/favorites/SLUG manage saved profiles.
 
-The schedule, news links and pound-for-pound lists in frontend/app/editorial.js are manually maintained snapshots from [UFC events](https://www.ufc.com/events), [news](https://www.ufc.com/news) and [rankings](https://www.ufc.com/rankings). Update dates and confirm names against the archive before changing them. The historical record book is computed independently.
+The schedule and news links in frontend/app/editorial.js and rankings in frontend/app/rankings.json are manually maintained snapshots from [UFC events](https://www.ufc.com/events), [news](https://www.ufc.com/news) and [rankings](https://www.ufc.com/rankings). Update dates and confirm names against the archive before changing them. The historical record book is computed independently.

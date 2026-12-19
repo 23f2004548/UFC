@@ -88,6 +88,6 @@ class RealDataTests(unittest.TestCase):
     def test_routes(self):
         for path in ["/api/events", "/api/fighters", "/api/fighters/unknown"]:
             self.assertEqual(self.c.get(path).status_code, 404)
-        self.assertEqual(
+        self.assertGreaterEqual(
             self.c.get("/api/history/overview").json["coverage"]["bouts"], 9048
         )

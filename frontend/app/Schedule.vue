@@ -1,16 +1,33 @@
 <script setup>
-import { schedule, stories } from "./editorial";
+import { fixtures, stories } from "./editorial";
 import { date } from "./fighter";
 import { useRoute } from "vue-router";
 import { ArrowUpRight } from "@lucide/vue";
 const route = useRoute();
-const matchups = [
-  ["yair-rodriguez", "steve-garcia"],
-  ["sean-brady", "gabriel-bonfim"],
-  ["joshua-van", "manel-kape"],
-  ["quillan-salkilld", "benoit-saint-denis"],
-  ["joe-pyfer", "bo-nickal"],
-];
+import { ref, computed, onUnmounted } from "vue";
+import { useSeason } from "./store";
+const s = useSeason();
+const now = ref(Date.now());
+const clock = setInterval(() => (now.value = Date.now()), 1000);
+onUnmounted(() => clearInterval(clock));
+const upcoming = computed(() =>
+  fixtures.filter((f) => f.start + 6 * 3600000 > now.value),
+);
+function countdown(start) {
+  const seconds = Math.ceil((start - now.value) / 1000);
+  if (seconds <= 0) return "Scheduled start passed · Check results";
+  return (
+    Math.floor(seconds / 86400) +
+    "d " +
+    [
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":")
+  );
+}
 </script>
 <template>
   <section v-if="route.name === 'News'">
@@ -34,19 +51,22 @@ const matchups = [
   <section v-else>
     <h1>Fight schedule</h1>
     <p>
-      Selected announced main events · Venue dates as of 19 Dec 2026. Matchups
+      Selected announced main events · Eastern dates as of 19 Dec 2026. Matchups
       may change.
     </p>
+    <p v-if="!upcoming.length">No upcoming main cards in this snapshot.</p>
     <div class="panel">
       <div
         class="fixture fixture-poster"
-        v-for="([day, title, venue, city], index) in schedule"
+        v-for="{ day, title, venue, city, ids, start, url } in upcoming"
         :key="day"
       >
-        <b>{{ date(day) }}</b>
+        <div>
+          <b>{{ date(day) }} ET</b><small>{{ countdown(start) }}</small>
+        </div>
         <div>
           <h3>
-            <template v-for="(id, i) in matchups[index]" :key="id"
+            <template v-for="(id, i) in ids" :key="id"
               ><em v-if="i">vs</em
               ><RouterLink :to="'/history/fighters/' + id"
                 ><Portrait :id="id" :size="48" />{{
@@ -56,13 +76,38 @@ const matchups = [
             >
           </h3>
           <small>{{ venue }} · {{ city }}</small>
+          <small
+            >Main card ·
+            {{
+              new Date(start).toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })
+            }}
+            local time</small
+          >
+          <small v-if="ids.some((id) => s.saved(id))">★ Saved fighter</small>
         </div>
-        <RouterLink
-          class="more"
-          :to="{ path: '/history/events', query: { q: city.split(',')[0] } }"
-          >Past events →</RouterLink
-        >
+        <a :href="url" class="more">Official card &amp; live coverage ↗</a>
       </div>
+    </div>
+    <h2>Latest published results</h2>
+    <p>
+      Archive through {{ s.coverage.last }} · Checked
+      {{ s.revision?.checked }} · Select a fight for recorded rounds. Live
+      coverage opens on UFC.com.
+    </p>
+    <div class="panel">
+      <RouterLink
+        class="cardline"
+        v-for="bout in s.events[0].fights"
+        :key="bout.id"
+        :to="'/fight/' + bout.id"
+      >
+        <strong>{{ bout.names.join(" vs ") }}</strong><span
+          >{{ bout.method }} · R{{ bout.round }}</span
+        ></RouterLink
+      >
     </div>
     <a class="more mt-5" href="https://www.ufc.com/events"
       >Full schedule and start times on UFC.com ↗</a

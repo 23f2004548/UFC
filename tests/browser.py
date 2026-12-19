@@ -47,6 +47,11 @@ with sync_playwright() as pw:
     p.locator(".entry").filter(has_text="Khabib Nurmagomedov").click()
     p.locator("article.entry").first.wait_for()
     assert p.locator("article.entry").count() == 13
+    assert p.locator(".trend").count() == 5
+    p.get_by_label("Performance").select_option("td")
+    p.get_by_label("Period").select_option(label="All bouts")
+    assert p.locator(".trend").count() == 13
+    assert p.locator(".trend b").first.inner_text() != "—"
     p.get_by_text("Save fighter", exact=True).click()
     p.get_by_text("Create an account").click()
     p.get_by_label("Username").fill("reader_" + secrets.token_hex(4))
@@ -57,12 +62,16 @@ with sync_playwright() as pw:
     p.get_by_text("Save fighter", exact=True).click()
     p.get_by_role("button", name="Saved", exact=True).wait_for()
     visit("/account", ".cardline")
+    p.get_by_text("Notifications", exact=False).first.wait_for()
     p.get_by_text("Khabib Nurmagomedov", exact=True).click()
     p.locator("article.entry").first.get_by_text("Stats", exact=True).click()
     p.get_by_text("Round 1", exact=True).click()
     p.get_by_text("23 / 60", exact=True).first.wait_for()
     p.get_by_text("Compare UFC records", exact=False).click()
     p.get_by_text("Previous meetings").wait_for()
+    assert p.locator(".radar polygon[stroke-width]").count() == 2
+    p.locator(".radar button").nth(1).click()
+    assert p.locator(".radar polygon[stroke-width]").count() == 1
     visit("/rankings", ".cardline")
     data = json.loads((Path(__file__).resolve().parents[1] / "frontend/app/rankings.json").read_text(encoding="utf8"))
     for system in ("media", "meta"):

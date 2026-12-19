@@ -3,7 +3,6 @@ import json
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.request import urlopen
 
 from bs4 import BeautifulSoup
 from history import archive, key
@@ -59,11 +58,20 @@ def parse(html, today, fighters):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        html = Path(sys.argv[1]).read_bytes()
-    else:
-        with urlopen(SOURCE, timeout=30) as response:
-            html = response.read()
+    if len(sys.argv) != 2:
+        raise SystemExit("Provide a permitted local rankings HTML export")
+    html = Path(sys.argv[1]).read_bytes()
     data = parse(html.decode("utf-8"), date.today(), archive()["fighters"])
-    TARGET.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    previous = json.loads(TARGET.read_text(encoding="utf-8"))
+    history = previous.get("history", [])
+    for system in ("media", "meta"):
+        old, new = previous[system], data[system]
+        if new["updated"] < old["updated"]:
+            raise ValueError("Refusing older rankings")
+        if new["updated"] > old["updated"]:
+            history.append(dict(system=system, **old))
+    data["history"] = history[-12:]
+    tmp = TARGET.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(TARGET)
     print("Media", data["media"]["updated"], "Meta", data["meta"]["updated"])

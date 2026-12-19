@@ -72,6 +72,7 @@ load();
     </section>
     <div class="heading">
       <h2>Fight breakdown</h2>
+      <small>Recorded results · Final</small>
       <RouterLink
         class="more"
         :to="{ path: '/compare', query: { a: b.ids[0], b: b.ids[1] } }"

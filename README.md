@@ -42,7 +42,7 @@ Run `.\.venv\Scripts\python.exe -m unittest -v` in backend. Run `npm test` and `
 
 ## Portraits and event art
 
-The circular image before each name is keyed by the archive fighter ID. The [photo manifest](frontend/app/portraits.json) maps 546 entries to Wikimedia Commons photos, including 77 bundled thumbnails and 469 remote images. Matches use article names and MMA descriptions, so a photo may need correction. The other 2,248 entries show initials. Initials also remain visible if a remote image fails. External thumbnails load directly from Wikimedia when needed.
+The circular image before each name is keyed by the archive fighter ID. The [photo manifest](frontend/app/portraits.json) maps 547 entries to Wikimedia Commons photos, including 77 bundled thumbnails and 470 remote images. Matches use article names and MMA descriptions, so a photo may need correction. The other 2,247 entries show initials. Initials also remain visible if a remote image fails. External thumbnails load directly from Wikimedia when needed.
 
 Visit /credits for searchable photographer credits, file pages and licensing. Images retain the licenses specified per file, including attribution and share-alike terms where applicable. Display crops and resized thumbnails are identified there. The original generated arena illustration is shared across event banners and does not represent a particular venue or official poster.
 
@@ -56,9 +56,33 @@ From the repository root in Bash with the backend environment active, run
 
 ```bash
 python -m pip install beautifulsoup4==4.13.5
-python backend/refresh_rankings.py
+python backend/refresh_rankings.py /path/to/permitted-export.html
 cd frontend
 npm test && npm run build
 ```
 
-The importer reads https://www.ufc.com/rankings and prints the Media and Meta update dates. It accepts a saved HTML path as an optional argument. Review changes to frontend/app/rankings.json before publishing. If a new athlete has no archive match or list sizes change, review the source and update the archive or parser before retrying. There is no automatic refresh.
+Use only a permitted local export. The importer retains up to 12 previous editions across Media and Meta and rejects older dates. Review changes to frontend/app/rankings.json before publishing. If a new athlete has no archive match or list sizes change, review the source and update the archive or parser before retrying. There is no automatic refresh.
+
+### Explore the update
+
+From a profile, change Fight trends from significant strikes to takedowns. Each bar links to its original bout. A missing measurement appears as a dash. Compare uses four percentage axes and hides a polygon if an axis is missing. My fighters collects in-app notices for results, announced fights and rank movement. The schedule counts down to five announced main cards, using the published Eastern times converted to your device time zone. Recorded rounds are final. Official coverage opens externally.
+
+### Refresh and deployment
+
+The results workflow checks the GPL archive on Sunday, Monday and Thursday at 09:37 UTC and supports manual runs. It validates a single upstream revision in a temporary directory before committing data. If validation or tests fail, the published Git branch stays unchanged. The source revision and check date are in backend/archive/revision.json. Run the following in Bash with the backend environment active to validate the existing snapshot without downloading anything.
+
+```bash
+python backend/update_archive.py backend/archive
+(cd backend && python -m unittest)
+(cd frontend && npm test && npm run build)
+```
+
+The Dockerfile serves Vue and Flask together. Mount persistent storage at /data and supply SECRET_KEY from the hosting environment with HTTPS enabled. The separate static build exports only public statistics and saves favorites locally. To reproduce it after installing dependencies, run
+
+```bash
+(cd frontend && VITE_PUBLIC_ARCHIVE=1 npm run build)
+python backend/export_public.py
+python -m http.server 8080 --directory frontend/dist
+```
+
+Open http://localhost:8080/ in a modern browser. Republish frontend/dist after archive changes. GitHub updates alone do not refresh the static host.

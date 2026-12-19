@@ -1,4 +1,5 @@
 <script setup>
+import Trends from "./Trends.vue";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Search, ArrowRight } from "@lucide/vue";
@@ -321,6 +322,7 @@ watch(() => route.fullPath, load, { immediate: true });
         </section>
       </template>
 
+      <Trends v-if="fighters" :fighter="item" :key="item.id" />
       <h2>{{ fighters ? "Fight history" : "Event results" }}</h2>
       <div class="panel">
         <article v-for="b in item.fights" :key="b.id" class="entry">

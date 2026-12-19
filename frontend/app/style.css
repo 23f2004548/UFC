@@ -1263,3 +1263,24 @@ body {
     display: none;
   }
 }
+.fixture.fixture-poster {
+  border-left: 4px solid #e52a35;
+  background-image:
+    linear-gradient(105deg, #080d18f2 12%, #121929bb 55%, #62131ec9),
+    url("/arena.webp");
+  background-size: cover;
+  background-position: center;
+}
+.fixture.fixture-poster:nth-child(even) {
+  border-color: #548add;
+  background-image:
+    linear-gradient(105deg, #091123fa, #132647ba), url("/arena.webp");
+}
+.fixture.fixture-poster small {
+  display: block;
+  margin-top: 6px;
+  color: #e4e9ef;
+}
+.fixture.fixture-poster b {
+  font-variant-numeric: tabular-nums;
+}
