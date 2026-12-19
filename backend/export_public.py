@@ -5,6 +5,8 @@ from pathlib import Path
 from collections import defaultdict
 from app import app
 from history import archive, leaders, division
+from explore import explore
+from history import atlas
 
 OUT = Path(__file__).resolve().parents[1] / "frontend/dist/data"
 
@@ -20,6 +22,8 @@ if __name__ == "__main__":
     with app.test_client() as client:
         save("overview", client.get("/api/history/overview").get_json())
     save("leaders", leaders())
+    save("explore", explore())
+    save("atlas", atlas())
     for kind in ["fighters", "events", "fight"]:
         groups = defaultdict(dict)
         index = []

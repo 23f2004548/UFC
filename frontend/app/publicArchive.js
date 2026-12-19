@@ -23,6 +23,7 @@ try {
   favorites = JSON.parse(localStorage.getItem("roundbook-stars") || "[]");
 } catch {}
 export async function publicArchive(path, method) {
+  if(path === "editorial")return {edits:{}};
   if (path === "session" || path.startsWith("favorites/")) {
     const id = path.split("/")[1];
     if (id) {
@@ -38,7 +39,7 @@ export async function publicArchive(path, method) {
   }
   const [uri, query] = path.split("?");
   const [, kind, id] = uri.split("/");
-  if (!["overview", "leaders", "fight", "fighters", "events"].includes(kind))
+  if (!["atlas", "overview", "leaders", "fight", "fighters", "events"].includes(kind))
     throw new Error("Unavailable in this edition");
   if (id) {
     const bucket = [...id].reduce((a, c) => a + c.charCodeAt(0), 0) % 32;

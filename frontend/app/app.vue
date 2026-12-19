@@ -1,4 +1,5 @@
 <script setup>
+import MobileBar from "./MobileBar.vue";
 import Utility from "./Utility.vue";
 import { useSeason } from "./store";
 import { useRoute } from "vue-router";
@@ -82,4 +83,5 @@ const links = {
       <a href="https://www.ufc.com/events">Official event updates ↗</a></span
     >
   </footer>
+  <MobileBar/>
 </template>

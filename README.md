@@ -86,3 +86,26 @@ python -m http.server 8080 --directory frontend/dist
 ```
 
 Open http://localhost:8080/ in a modern browser. Republish frontend/dist after archive changes. GitHub updates alone do not refresh the static host.
+
+## Roundbook mobile
+
+The Android app bundles the exported public archive. Browser-local favorites and phone navigation work without a Flask server. Updates to its offline records require rebuilding the APK. External photos and coverage need the internet. Android 8 or later and an up-to-date Android System WebView are recommended. The web app is installable separately.
+
+The initial test-signed APK and hosted Worker edition were built from [the mobile snapshot](https://github.com/23f2004548/UFC/tree/4a67308cd44c440531cc344b6f299317f25c0a39). This branch integrates the same Android packaging and bottom navigation with the newer Vercel frontend. Use a permanent signing key outside Git before distributing updates. Installing a build signed with a different key requires removing the test app, which clears local favorites.
+
+The archive workflow publishes tested public data on the roundbook-data branch and stores the revision in backend/archive/release.txt for the hosted Worker. It retains the existing six-hour schedule. Vercel and the hosted app have separate account stores.
+### Build Android in Bash
+
+Install frontend and backend dependencies as above. Use JDK 21, Android platform 35, Android Build Tools 35, zip, and an existing private single-key keystore. Run from the repository root with the Python environment active.
+
+```bash
+export SDK_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+export KEYSTORE="$HOME/roundbook.p12"
+read -rs -p "Keystore password " STORE_PASS
+export STORE_PASS
+bash mobile/build.sh
+unset STORE_PASS
+```
+
+Expected output includes Roundbook.apk and successful APK verification. An optional ECJ environment variable can point to the Eclipse compiler JAR instead of using javac. Run CHROMIUM=/path/to/chromium python tests/mobile.py with Playwright installed to check the APK's bundled pages. This exercises the web UI without emulating the Android OS.

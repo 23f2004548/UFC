@@ -209,3 +209,11 @@
 .night .lab input {
   background: #151b25;
 }
+@media(max-width:760px){
+ .mast nav{display:none}
+ .mast .wrap{padding:0;min-height:55px}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .utility input,.controls input,.controls select{font-size:16px}
+ .tabs button{min-height:44px}
+ main{overflow-wrap:anywhere}
+}

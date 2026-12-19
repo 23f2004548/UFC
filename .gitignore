@@ -8,3 +8,8 @@ __pycache__/
 .nuxt/
 .output/
 backend/instance/
+
+*.apk
+*.idsig
+*.jks
+*.p12

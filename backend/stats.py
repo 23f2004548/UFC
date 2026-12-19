@@ -105,7 +105,7 @@ def enrich(people, events, rows, key, identity):
         for h in history:
             if "totals" in bouts[h["id"]]:
                 line_stats = bouts[h["id"]]["totals"][h["side"]]
-                h["performance"] = {k: line_stats[k] for k in ("sig", "td", "kd")}
+                h["performance"] = line_stats
             h.pop("pair", None)
         f["divisions"] = list(dict.fromkeys(division(h["division"]) for h in history))
         f["form"] = [h["outcomes"][h["side"]] for h in history[:5]]

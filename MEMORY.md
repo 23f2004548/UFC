@@ -76,3 +76,9 @@ Approved public GitHub push and free publication using public data. Static Vue e
 Implemented archive update validation and scheduled workflow, permitted local rankings import with history, per-bout trends, radar chart, countdowns and saved-fighter notifications. Added banner styling and the missing Saint Denis Commons reference. 547 portraits mapped, 2,247 initials. No verified public in-app live feed. Links open official coverage and recorded stats remain labeled final.
 
 Passed 12 backend tests, 4 frontend tests, production and static builds, desktop/mobile Chromium checks and a same-snapshot staged import. Static preview showed the homepage, chart and countdowns. Next verify first upstream workflow run, republish static data after changes, review portrait identities and source licensed live stats. No rankings scraping.
+
+## 2026-12-19 — Android and mobile integration
+
+Built the initial test-signed Roundbook.apk from the roundbook-mobile branch. Verified APK signatures v2 and v3 and exercised offline bundled pages at phone width with Chromium. No Android hardware or emulator test. The hosted web edition deployed successfully to the existing URL using a Worker with D1. Admin privileges require explicit configuration. Full photo coverage remains unavailable.
+
+Found newer Vercel, database and analytics changes on main. Preserved them and integrated the Android build, phone navigation and export compatibility separately. The Actions workflow publishes public statistics for the Worker without publishing user accounts. Next check the first data release and physical-device behavior. Keep production signing credentials out of the repository.
