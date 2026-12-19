@@ -62,3 +62,9 @@ The latest request supersedes the fictional season. The user approved public Git
 User approved public publication to 23f2004548/UFC. Added circular portraits keyed by fighter ID, event pairings, a shared generated arena backdrop and searchable photo attribution. 546 of 2,794 entries have a Commons match based on MMA article and image metadata. 77 thumbnails are bundled in two WebP sheets. 469 depend on external availability. The other 2,248 show initials. Remote links were sampled, not verified individually. Bulk retrieval stopped after rate limiting. No official UFC photo package was copied.
 
 Verified 9 Python and 4 frontend tests, production build, desktop and mobile Chromium checks including loaded local sheets, event cards, fallback behavior with Wikimedia blocked and the credits search. Next work requires additional licensed portraits and identity review. The README describes local overrides.
+
+## 2026-12-19 — Division and P4P rankings
+
+Checked UFC.com/rankings. Media (Dec 15) has 11 divisions plus men's and women's P4P. Meta (Dec 12) has 11 divisions. All 382 placements matched archive IDs. Home and Rankings share frontend/app/rankings.json. Run backend/refresh_rankings.py as documented in README for manual refresh. Review source changes before publishing.
+
+Passed 9 backend tests, 4 frontend tests, production build, identical repeat import from saved HTML, Chromium checks of 24 lists, search rank preservation and mobile layout. Public push approved. Next step is to refresh and verify the snapshot after the next UFC rankings release.

@@ -4,7 +4,7 @@ An independent Vue 3 and Flask sports desk. The home page follows the latest **a
 
 - **Results** includes 801 events, 9,048 bouts and round breakdowns for 9,025 bouts. Open Stats on an event or fighter page to switch between totals and individual rounds.
 - **Fighters** supports name, nickname, division and year filters. Records are UFC-only. Profiles show measurements where available, recent form and finish types.
-- **Compare** displays two profiles side by side with prior meetings. **Rankings** separates December 2026 pound-for-pound lists from the statistical record book.
+- **Compare** displays two profiles side by side with prior meetings. **Rankings** separates UFC Media and Meta divisional rankings and Media pound-for-pound lists from the statistical record book.
 - **News** and **Schedule** contain selected UFC.com links and announced events reviewed December 19, 2026. Check the official pages for changes. There is no live feed.
 - **Sign in** to save real fighter profiles. Browsing is public.
 
@@ -47,3 +47,18 @@ The circular image before each name is keyed by the archive fighter ID. The [pho
 Visit /credits for searchable photographer credits, file pages and licensing. Images retain the licenses specified per file, including attribution and share-alike terms where applicable. Display crops and resized thumbnails are identified there. The original generated arena illustration is shared across event banners and does not represent a particular venue or official poster.
 
 To add a photo you have permission to use, place it at frontend/app/headshots/FIGHTER-ID.webp and restart Vite. Use a square portrait, with the filename matching the fighter's URL slug. Add any required credit and license to the credits page before publishing. Local overrides take precedence over the supplied portrait.
+
+### Refresh UFC rankings
+
+On /rankings choose Men or Women, then a division. UFC Media also offers pound-for-pound (P4P), which compares fighters across weight classes. Both pages use the same dated snapshot. Filtering preserves published ranks because each row stores its own rank. The separate record book calculates positions from historical results.
+
+From the repository root in Bash with the backend environment active, run
+
+```bash
+python -m pip install beautifulsoup4==4.13.5
+python backend/refresh_rankings.py
+cd frontend
+npm test && npm run build
+```
+
+The importer reads https://www.ufc.com/rankings and prints the Media and Meta update dates. It accepts a saved HTML path as an optional argument. Review changes to frontend/app/rankings.json before publishing. If a new athlete has no archive match or list sizes change, review the source and update the archive or parser before retrying. There is no automatic refresh.

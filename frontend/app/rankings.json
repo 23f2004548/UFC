@@ -1,0 +1,1972 @@
+{
+  "checked": "2026-12-19",
+  "source": "https://www.ufc.com/rankings",
+  "media": {
+    "updated": "2026-12-15",
+    "lists": {
+      "Men's Pound-for-Pound": [
+        {
+          "id": "islam-makhachev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexander-volkanovski",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "petr-yan",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "justin-gaethje",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "ilia-topuria",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "joshua-van",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "ciryl-gane",
+          "rank": 7,
+          "change": "↑1"
+        },
+        {
+          "id": "tom-aspinall",
+          "rank": 8,
+          "change": "↑1"
+        },
+        {
+          "id": "sean-strickland",
+          "rank": 9,
+          "change": "↓2"
+        },
+        {
+          "id": "alex-pereira",
+          "rank": 10,
+          "change": "↑1"
+        },
+        {
+          "id": "merab-dvalishvili",
+          "rank": 11,
+          "change": "↓1"
+        },
+        {
+          "id": "khamzat-chimaev",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "arman-tsarukyan",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "diego-lopes",
+          "rank": 14,
+          "change": "NR"
+        },
+        {
+          "id": "carlos-ulberg",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Flyweight": [
+        {
+          "id": "joshua-van",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "manel-kape",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexandre-pantoja",
+          "rank": 2,
+          "change": "↓1"
+        },
+        {
+          "id": "brandon-royval",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "tatsuro-taira",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "kyoji-horiguchi",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "lone-er-kavanagh",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "brandon-moreno",
+          "rank": 7,
+          "change": "↑1"
+        },
+        {
+          "id": "asu-almabayev",
+          "rank": 8,
+          "change": "↓1"
+        },
+        {
+          "id": "amir-albazi",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "ramazan-temirov",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "tim-elliott",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "steve-erceg",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "sumudaerji",
+          "rank": 13,
+          "change": "↓1"
+        },
+        {
+          "id": "tagir-ulanbekov",
+          "rank": 14,
+          "change": "↑1"
+        },
+        {
+          "id": "alex-perez",
+          "rank": 15,
+          "change": "NR"
+        }
+      ],
+      "Bantamweight": [
+        {
+          "id": "petr-yan",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "merab-dvalishvili",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "sean-o-malley",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "song-yadong",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "umar-nurmagomedov",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "mario-bautista",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "cory-sandhagen",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "payton-talbott",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "david-martinez",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "aiemann-zahabi",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "raul-rosas-jr",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "marlon-vera",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "deiveson-figueiredo",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "marcus-mcghee",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "raoni-barcelos",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "bryce-mitchell",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Featherweight": [
+        {
+          "id": "alexander-volkanovski",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "movsar-evloev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "diego-lopes",
+          "rank": 2,
+          "change": "↓1"
+        },
+        {
+          "id": "lerone-murphy",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "jean-silva",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "kevin-vallejos",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "aljamain-sterling",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "arnold-allen",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "yair-rodriguez",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "youssef-zalal",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "steve-garcia",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "aaron-pico",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "patricio-pitbull",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "pat-sabatini",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "david-onama",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "josh-emmett",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Lightweight": [
+        {
+          "id": "justin-gaethje",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "ilia-topuria",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "arman-tsarukyan",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "charles-oliveira",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "diego-lopes",
+          "rank": 4,
+          "change": "NR"
+        },
+        {
+          "id": "paddy-pimblett",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "max-holloway",
+          "rank": 6,
+          "change": "↓2"
+        },
+        {
+          "id": "benoit-saint-denis",
+          "rank": 7,
+          "change": "↓1"
+        },
+        {
+          "id": "quillan-salkilld",
+          "rank": 8,
+          "change": "↓1"
+        },
+        {
+          "id": "mauricio-ruffy",
+          "rank": 9,
+          "change": "↓1"
+        },
+        {
+          "id": "salahdine-parnasse",
+          "rank": 10,
+          "change": "↓1"
+        },
+        {
+          "id": "mateusz-gamrot",
+          "rank": 11,
+          "change": "↓1"
+        },
+        {
+          "id": "tom-nolan",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "rafael-fiziev",
+          "rank": 13,
+          "change": "↓2"
+        },
+        {
+          "id": "dan-hooker",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "renato-moicano",
+          "rank": 15,
+          "change": "↓2"
+        }
+      ],
+      "Welterweight": [
+        {
+          "id": "islam-makhachev",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "ian-machado-garry",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "carlos-prates",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "michael-morales",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "jack-della-maddalena",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "gabriel-bonfim",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "sean-brady",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "belal-muhammad",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "leon-edwards",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "mike-malott",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "kamaru-usman",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "uros-medic",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "yaroslav-amosov",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "joaquin-buckley",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "kevin-holland",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "daniel-rodriguez",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Middleweight": [
+        {
+          "id": "sean-strickland",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "khamzat-chimaev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "dricus-du-plessis",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "nassourdine-imavov",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "brendan-allen",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "caio-borralho",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "joe-pyfer",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "gregory-rodrigues",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "anthony-hernandez",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "christian-leroy-duncan",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "roman-kopylov",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "ikram-aliskerov",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "abus-magomedov",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "israel-adesanya",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "bo-nickal",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "shara-magomedov",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Light Heavyweight": [
+        {
+          "id": "carlos-ulberg",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "magomed-ankalaev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "navajo-stirling",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "jiri-prochazka",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "alex-pereira",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "khalil-rountree-jr",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "dominick-reyes",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "paulo-costa",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "bogdan-guskov",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "azamat-murzakanov",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "robert-whittaker",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "jan-blachowicz",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "abdul-rakhman-yakhyaev",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "alonzo-menifield",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "reinier-de-ridder",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "nikita-krylov",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Heavyweight": [
+        {
+          "id": "ciryl-gane",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "tom-aspinall",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexander-volkov",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "alex-pereira",
+          "rank": 3,
+          "change": "NR"
+        },
+        {
+          "id": "josh-hokit",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "sergei-pavlovich",
+          "rank": 5,
+          "change": "↓2"
+        },
+        {
+          "id": "curtis-blaydes",
+          "rank": 6,
+          "change": "↓1"
+        },
+        {
+          "id": "johnny-walker",
+          "rank": 7,
+          "change": "↓1"
+        },
+        {
+          "id": "rizvan-kuniev",
+          "rank": 8,
+          "change": "↓1"
+        },
+        {
+          "id": "waldo-cortes-acosta",
+          "rank": 9,
+          "change": "↓1"
+        },
+        {
+          "id": "vitor-petrino",
+          "rank": 10,
+          "change": "↓1"
+        },
+        {
+          "id": "serghei-spivac",
+          "rank": 11,
+          "change": "↓1"
+        },
+        {
+          "id": "ante-delija",
+          "rank": 12,
+          "change": "↓1"
+        },
+        {
+          "id": "valter-walker",
+          "rank": 13,
+          "change": "↓1"
+        },
+        {
+          "id": "tyrell-fortune",
+          "rank": 14,
+          "change": "↓1"
+        },
+        {
+          "id": "derrick-lewis",
+          "rank": 15,
+          "change": "↓1"
+        }
+      ],
+      "Women's Pound-for-Pound": [
+        {
+          "id": "kayla-harrison",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "valentina-shevchenko",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "zhang-weili",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "natalia-silva",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "mackenzie-dern",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "alexa-grasso",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "amanda-nunes",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "manon-fiorot",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "tatiana-suarez",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "jasmine-jasudavicius",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "erin-blanchfield",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "julianna-pena",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "rose-namajunas",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "denise-gomes",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "joselyne-edwards",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Strawweight": [
+        {
+          "id": "mackenzie-dern",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "zhang-weili",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "tatiana-suarez",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "denise-gomes",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "gillian-robertson",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "fatima-kline",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "yan-xiaonan",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "loopy-godinez",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "alexia-thainara",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "tabatha-ricci",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "amanda-lemos",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "jessica-andrade",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "piera-rodriguez",
+          "rank": 12,
+          "change": "↑1"
+        },
+        {
+          "id": "amanda-ribas",
+          "rank": 13,
+          "change": "↓1"
+        },
+        {
+          "id": "angela-hill",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "mizuki",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Flyweight": [
+        {
+          "id": "natalia-silva",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "valentina-shevchenko",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexa-grasso",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "manon-fiorot",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "jasmine-jasudavicius",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "erin-blanchfield",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "rose-namajunas",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "maycee-barber",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "wang-cong",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "tracy-cortez",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "miranda-maverick",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "karine-silva",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "casey-o-neill",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "eduarda-moura",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "regina-tarin",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "gabriella-fernandes",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Bantamweight": [
+        {
+          "id": "kayla-harrison",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "amanda-nunes",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "joselyne-edwards",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "julianna-pena",
+          "rank": 3,
+          "change": "↓1"
+        },
+        {
+          "id": "ailin-perez",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "luana-santos",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "yana-santos",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "bia-mesquita",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "michelle-montague",
+          "rank": 8,
+          "change": "↑3"
+        },
+        {
+          "id": "raquel-pennington",
+          "rank": 9,
+          "change": "↓1"
+        },
+        {
+          "id": "karol-rosa",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "jacqueline-cavalcanti",
+          "rank": 11,
+          "change": "↓2"
+        },
+        {
+          "id": "nora-cornolle",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "alice-pereira",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "chelsea-chandler",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "melissa-croden",
+          "rank": 15,
+          "change": ""
+        }
+      ]
+    }
+  },
+  "meta": {
+    "updated": "2026-12-12",
+    "lists": {
+      "Flyweight": [
+        {
+          "id": "joshua-van",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "manel-kape",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexandre-pantoja",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "brandon-royval",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "tatsuro-taira",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "lone-er-kavanagh",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "kyoji-horiguchi",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "amir-albazi",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "brandon-moreno",
+          "rank": 8,
+          "change": "↑1"
+        },
+        {
+          "id": "asu-almabayev",
+          "rank": 9,
+          "change": "↓1"
+        },
+        {
+          "id": "ramazan-temirov",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "sumudaerji",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "mitch-raposo",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "imanol-rodriguez",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "jafel-filho",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "rei-tsuruya",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Bantamweight": [
+        {
+          "id": "petr-yan",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "merab-dvalishvili",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "song-yadong",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "sean-o-malley",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "mario-bautista",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "umar-nurmagomedov",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "cory-sandhagen",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "david-martinez",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "raul-rosas-jr",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "marcus-mcghee",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "payton-talbott",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "montel-jackson",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "aiemann-zahabi",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "bryce-mitchell",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "marlon-vera",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "pavel-andrusca",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Featherweight": [
+        {
+          "id": "alexander-volkanovski",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "movsar-evloev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "diego-lopes",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "kevin-vallejos",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "lerone-murphy",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "jean-silva",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "aljamain-sterling",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "arnold-allen",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "pat-sabatini",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "youssef-zalal",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "aaron-pico",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "joanderson-brito",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "steve-garcia",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "jamall-emmers",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "patricio-pitbull",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "nathaniel-wood",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Lightweight": [
+        {
+          "id": "justin-gaethje",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "ilia-topuria",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "arman-tsarukyan",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "max-holloway",
+          "rank": 3,
+          "change": "↑1"
+        },
+        {
+          "id": "diego-lopes",
+          "rank": 4,
+          "change": "NR"
+        },
+        {
+          "id": "charles-oliveira",
+          "rank": 5,
+          "change": "↓2"
+        },
+        {
+          "id": "paddy-pimblett",
+          "rank": 6,
+          "change": "↓1"
+        },
+        {
+          "id": "quillan-salkilld",
+          "rank": 7,
+          "change": "↓1"
+        },
+        {
+          "id": "tom-nolan",
+          "rank": 8,
+          "change": "↓1"
+        },
+        {
+          "id": "benoit-saint-denis",
+          "rank": 9,
+          "change": "↓1"
+        },
+        {
+          "id": "mateusz-gamrot",
+          "rank": 10,
+          "change": "↓1"
+        },
+        {
+          "id": "mauricio-ruffy",
+          "rank": 11,
+          "change": "↓1"
+        },
+        {
+          "id": "grant-dawson",
+          "rank": 12,
+          "change": "↓1"
+        },
+        {
+          "id": "tofiq-musayev",
+          "rank": 13,
+          "change": "↓1"
+        },
+        {
+          "id": "rafael-fiziev",
+          "rank": 14,
+          "change": "↓1"
+        },
+        {
+          "id": "renato-moicano",
+          "rank": 15,
+          "change": "↓1"
+        }
+      ],
+      "Welterweight": [
+        {
+          "id": "islam-makhachev",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "carlos-prates",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "ian-machado-garry",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "michael-morales",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "jack-della-maddalena",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "sean-brady",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "gabriel-bonfim",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "belal-muhammad",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "mike-malott",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "uros-medic",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "kevin-holland",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "leon-edwards",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "kamaru-usman",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "joaquin-buckley",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "jacobe-smith",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "yaroslav-amosov",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Middleweight": [
+        {
+          "id": "sean-strickland",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "khamzat-chimaev",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "dricus-du-plessis",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "nassourdine-imavov",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "brendan-allen",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "caio-borralho",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "joe-pyfer",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "gregory-rodrigues",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "anthony-hernandez",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "ikram-aliskerov",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "roman-kopylov",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "abus-magomedov",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "christian-leroy-duncan",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "bo-nickal",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "israel-adesanya",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "shara-magomedov",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Light Heavyweight": [
+        {
+          "id": "carlos-ulberg",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "alex-pereira",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "magomed-ankalaev",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "navajo-stirling",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "jiri-prochazka",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "paulo-costa",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "dominick-reyes",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "khalil-rountree-jr",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "reinier-de-ridder",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "alonzo-menifield",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "bogdan-guskov",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "robert-whittaker",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "muhammad-saidov",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "abdul-rakhman-yakhyaev",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "azamat-murzakanov",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "modestas-bukauskas",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Heavyweight": [
+        {
+          "id": "ciryl-gane",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "tom-aspinall",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alex-pereira",
+          "rank": 2,
+          "change": "↑1"
+        },
+        {
+          "id": "alexander-volkov",
+          "rank": 3,
+          "change": "↓1"
+        },
+        {
+          "id": "sergei-pavlovich",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "josh-hokit",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "rizvan-kuniev",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "curtis-blaydes",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "johnny-walker",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "vitor-petrino",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "mario-pinto",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "valter-walker",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "waldo-cortes-acosta",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "brando-pericic",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "serghei-spivac",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "tallison-teixeira",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Strawweight": [
+        {
+          "id": "mackenzie-dern",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "tatiana-suarez",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "zhang-weili",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "denise-gomes",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "gillian-robertson",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "fatima-kline",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "piera-rodriguez",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "iasmin-lucindo",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "alexia-thainara",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "loopy-godinez",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "mizuki",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "yan-xiaonan",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "tabatha-ricci",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "amanda-lemos",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "sam-hughes",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "talita-alencar",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Flyweight": [
+        {
+          "id": "natalia-silva",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "valentina-shevchenko",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "alexa-grasso",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "jasmine-jasudavicius",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "manon-fiorot",
+          "rank": 4,
+          "change": ""
+        },
+        {
+          "id": "erin-blanchfield",
+          "rank": 5,
+          "change": ""
+        },
+        {
+          "id": "zhang-weili",
+          "rank": 6,
+          "change": ""
+        },
+        {
+          "id": "rose-namajunas",
+          "rank": 7,
+          "change": ""
+        },
+        {
+          "id": "wang-cong",
+          "rank": 8,
+          "change": ""
+        },
+        {
+          "id": "maycee-barber",
+          "rank": 9,
+          "change": ""
+        },
+        {
+          "id": "tracy-cortez",
+          "rank": 10,
+          "change": ""
+        },
+        {
+          "id": "casey-o-neill",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "karine-silva",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "miranda-maverick",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "regina-tarin",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "carli-judice",
+          "rank": 15,
+          "change": ""
+        }
+      ],
+      "Women's Bantamweight": [
+        {
+          "id": "kayla-harrison",
+          "rank": "C",
+          "change": ""
+        },
+        {
+          "id": "joselyne-edwards",
+          "rank": 1,
+          "change": ""
+        },
+        {
+          "id": "ailin-perez",
+          "rank": 2,
+          "change": ""
+        },
+        {
+          "id": "luana-santos",
+          "rank": 3,
+          "change": ""
+        },
+        {
+          "id": "michelle-montague",
+          "rank": 4,
+          "change": "↑3"
+        },
+        {
+          "id": "julianna-pena",
+          "rank": 5,
+          "change": "↓1"
+        },
+        {
+          "id": "bia-mesquita",
+          "rank": 6,
+          "change": "↓1"
+        },
+        {
+          "id": "yana-santos",
+          "rank": 7,
+          "change": "↑1"
+        },
+        {
+          "id": "chelsea-chandler",
+          "rank": 8,
+          "change": "↑1"
+        },
+        {
+          "id": "karol-rosa",
+          "rank": 9,
+          "change": "↑1"
+        },
+        {
+          "id": "jacqueline-cavalcanti",
+          "rank": 10,
+          "change": "↓4"
+        },
+        {
+          "id": "alice-pereira",
+          "rank": 11,
+          "change": ""
+        },
+        {
+          "id": "nora-cornolle",
+          "rank": 12,
+          "change": ""
+        },
+        {
+          "id": "melissa-croden",
+          "rank": 13,
+          "change": ""
+        },
+        {
+          "id": "nina-milosevic",
+          "rank": 14,
+          "change": ""
+        },
+        {
+          "id": "macy-chiasson",
+          "rank": 15,
+          "change": ""
+        }
+      ]
+    }
+  }
+}

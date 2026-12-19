@@ -1,6 +1,8 @@
 """Exercise the app against a temporary database with both development servers running."""
 
 from playwright.sync_api import sync_playwright
+import json
+from pathlib import Path
 import os
 import secrets
 
@@ -62,8 +64,20 @@ with sync_playwright() as pw:
     p.get_by_text("Compare UFC records", exact=False).click()
     p.get_by_text("Previous meetings").wait_for()
     visit("/rankings", ".cardline")
-    p.get_by_role("button", name="Women").click()
-    p.locator(".cardline").first.get_by_text("Kayla Harrison", exact=False).wait_for()
+    data = json.loads((Path(__file__).resolve().parents[1] / "frontend/app/rankings.json").read_text(encoding="utf8"))
+    for system in ("media", "meta"):
+        p.get_by_label("Ranking system").select_option(system)
+        for title, rows in data[system]["lists"].items():
+            gender = "Women" if title.startswith("Women's") else "Men"
+            p.get_by_role("button", name=gender, exact=True).click()
+            p.get_by_label("Division", exact=True).select_option(value=title)
+            cards = p.locator(".cardline")
+            assert cards.count() == len(rows)
+            assert cards.evaluate_all("els => els.map(e => e.pathname.split('/').pop())") == [r["id"] for r in rows]
+            assert cards.locator(".rank-no").all_text_contents() == [str(r["rank"]) for r in rows]
+    name = cards.nth(10).locator("strong > span:last-child").evaluate("e => e.firstChild.textContent")
+    p.get_by_label("Find a ranked fighter").fill(name)
+    assert cards.first.locator(".rank-no").inner_text() == str(rows[10]["rank"])
     p.get_by_text("Record book", exact=True).click()
     p.locator("select").first.select_option(label="Lightweight")
     p.locator(".cardline").first.wait_for()

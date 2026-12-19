@@ -1,7 +1,9 @@
 <script setup>
+import rankings from "./rankings.json";
+const topMen = rankings.media.lists["Men's Pound-for-Pound"].slice(0, 5);
 import { useSeason } from "./store";
 import { date, score, winner } from "./fighter";
-import { schedule, stories, p4p } from "./editorial";
+import { schedule, stories } from "./editorial";
 import { ArrowRight } from "@lucide/vue";
 const s = useSeason(),
   latest = s.events[0],
@@ -110,14 +112,14 @@ const winnerIndex = fight.outcomes.indexOf("W");
       </section>
       <section class="panel">
         <h2>Men’s pound-for-pound</h2>
-        <small>UFC · December 2026</small>
+        <small>UFC media · {{ rankings.media.updated }}</small>
         <RouterLink
-          v-for="(id, i) in p4p.Men.slice(0, 5)"
+          v-for="{ id, rank } in topMen"
           :key="id"
           class="cardline"
           :to="'/history/fighters/' + id"
           ><strong
-            >{{ i + 1 }}. <Portrait :id="id" :size="32" />{{
+            >{{ rank }}. <Portrait :id="id" :size="32" />{{
               s.people[id]?.name
             }}</strong
           >{{ score(s.people[id]) }}</RouterLink

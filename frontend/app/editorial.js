@@ -42,12 +42,3 @@ export const stories = [
     "Schedule",
   ],
 ];
-export const p4p = {
-  Men: "islam-makhachev alexander-volkanovski petr-yan justin-gaethje ilia-topuria joshua-van ciryl-gane tom-aspinall sean-strickland alex-pereira merab-dvalishvili khamzat-chimaev arman-tsarukyan diego-lopes carlos-ulberg".split(
-    " ",
-  ),
-  Women:
-    "kayla-harrison valentina-shevchenko zhang-weili natalia-silva mackenzie-dern alexa-grasso amanda-nunes manon-fiorot tatiana-suarez jasmine-jasudavicius erin-blanchfield julianna-pena rose-namajunas denise-gomes joselyne-edwards".split(
-      " ",
-    ),
-};
