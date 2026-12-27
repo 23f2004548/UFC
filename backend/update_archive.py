@@ -7,6 +7,7 @@ import shutil
 import tempfile
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 import history
@@ -16,7 +17,15 @@ ROOT = history.ROOT
 
 
 def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent": "Roundbook-archive"}), timeout=60) as response:
+    headers = {"User-Agent": "Roundbook-archive"}
+    parsed_url = urlsplit(url)
+    if (
+        parsed_url.scheme == "https"
+        and parsed_url.hostname == "api.github.com"
+        and (token := os.environ.get("GITHUB_TOKEN"))
+    ):
+        headers["Authorization"] = "Bearer " + token
+    with urlopen(Request(url, headers=headers), timeout=60) as response:
         return response.read()
 
 
